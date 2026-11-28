@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B2559">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141B45'/%3E%3Cpath d='M9 39Q32 9 55 39' stroke='%23F0A91D' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M21 29.5V39M32 25V39M43 29.5V39' stroke='white' stroke-width='3'/%3E%3Cpath d='M7 39H57' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M12 49q5-4.500 10 0t10 0 10 0 10 0' stroke='%234FD1B0' stroke-width='3.500' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>SaralSetu • सरळसेतू</title>
+<meta name="description" content="Plain-language explainer for medical reports, prescriptions and government notices in Marathi, Hindi and English.">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B2559;--paper:#F3F6FC;--card:#fff;--saffron:#F0A91D;--teal:#0E7C66;--red:#B3261E;--line:#D9DEEE;--muted:#4A5070;--shadow:0 8px 24px rgba(27,37,89,.09)}
+@media(prefers-color-scheme:dark){:root{--ink:#E6EAFF;--paper:#0F1226;--card:#1A1E3D;--line:#363C70;--muted:#B5BBE0;--teal:#4FD1B0;--red:#FF8A80;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Mukta',system-ui,sans-serif;font-size:19px;line-height:1.6;background:var(--paper);color:var(--ink);background-image:radial-gradient(circle at 100% 0,rgba(240,169,29,.14),transparent 40%),radial-gradient(circle at 0 30%,rgba(14,124,102,.08),transparent 35%);background-attachment:fixed}
+main,header,.warn{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{display:flex;align-items:center;gap:12px;padding-top:16px}
+.logo{width:56px;height:56px;flex:none;filter:drop-shadow(0 4px 8px rgba(27,37,89,.3))}
+.brand h1{margin:0;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.3px}
+.brand small{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.2}
+header button{margin-left:auto}
+button,select{font:inherit;color:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+button:active{transform:scale(.98)}
+button:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--saffron);outline-offset:3px}
+.btn{min-height:56px;padding:10px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:600;box-shadow:var(--shadow)}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--saffron);color:#1B2559;border:0;width:100%;font-size:22px;font-weight:800;min-height:64px;box-shadow:0 10px 22px rgba(240,169,29,.4)}
+.btn.main:disabled{opacity:.6}
+.btn.sm{min-height:48px;padding:6px 14px;font-size:17px;box-shadow:none}
+.warn{margin-top:14px;margin-bottom:0}
+.warn p{margin:0;padding:12px 14px;border-left:6px solid var(--saffron);background:var(--card);border-radius:0 14px 14px 0;font-size:15.5px;box-shadow:var(--shadow)}
+.hero{margin:20px 0 6px;padding:26px 22px 22px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#2E3B8F,#141B45);position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(20,27,69,.35)}
+.hero::after{content:"";position:absolute;right:-50px;bottom:-60px;width:230px;height:230px;border-radius:50%;border:26px solid rgba(240,169,29,.25)}
+.hero h2{font-size:34px;line-height:1.15;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 14px;opacity:.92;max-width:30ch}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.tags li{background:rgba(255,255,255,.16);padding:4px 14px;border-radius:99px;font-size:16px;font-weight:600}
+.lead{color:var(--muted);margin:0 0 16px}
+.step{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-weight:800;font-size:20px}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:18px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 4px}
+.seg button,.tabs button{min-height:58px;border:2px solid var(--line);background:var(--card);border-radius:16px;font-weight:700;font-size:20px;box-shadow:var(--shadow)}
+.seg button[aria-pressed=true],.tabs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;border:3px dashed var(--saffron);border-radius:22px;background:var(--card);cursor:pointer;text-align:center;padding:16px;box-shadow:var(--shadow)}
+.drop:hover{background:rgba(240,169,29,.08)}
+.drop img{max-width:100%;max-height:280px;border-radius:12px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.th{position:relative}
+.th img{width:92px;height:92px;object-fit:cover;border-radius:14px;border:2px solid var(--line);display:block}
+.th .x{position:absolute;top:-8px;right:-8px;width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:800;box-shadow:var(--shadow)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+textarea{width:100%;min-height:190px;padding:14px;font:inherit;font-size:18px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.demo{margin:20px 0 0;padding:14px;border-radius:20px;background:rgba(14,124,102,.1);border:2px dashed var(--teal)}
+.demo p{margin:0 0 8px;font-weight:700}
+.chips{display:grid;gap:8px}
+.chips button{text-align:left}
+.hide{display:none!important}
+#err{margin:12px 0;padding:12px 14px;border:2px solid var(--red);border-radius:14px;color:var(--red);font-weight:600;background:var(--card)}
+.spin{text-align:center;padding:30px 0;font-weight:600}
+.spin i{display:inline-block;width:42px;height:42px;border:5px solid var(--line);border-top-color:var(--saffron);border-radius:50%;animation:r 1s linear infinite;margin-bottom:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.spin i{animation-duration:3s}section.c{animation:none!important}}
+.bar{display:flex;gap:8px;margin:26px 0 12px;flex-wrap:wrap}
+.bar .btn{flex:1}
+#listen{background:var(--teal);color:#fff;border-color:var(--teal);font-size:21px;font-weight:800}
+.tip{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(240,169,29,.14);border:1px solid rgba(240,169,29,.5);font-size:15.5px;line-height:1.45}
+.tip span{flex:1}.tip small{color:var(--muted);font-size:14px}
+.tip button{flex:none;width:36px;height:36px;border:0;background:transparent;font-size:18px;border-radius:50%}
+.urgent{background:var(--red);color:#fff;padding:14px 16px;border-radius:16px;font-weight:800;margin-bottom:12px}
+section.c{background:var(--card);border-radius:22px;border:1px solid var(--line);border-left:10px solid var(--c);padding:6px 20px 16px;margin-bottom:16px;box-shadow:var(--shadow);animation:up .45s both}
+section.c:nth-child(2){animation-delay:.07s}section.c:nth-child(3){animation-delay:.14s}section.c:nth-child(4){animation-delay:.21s}section.c:nth-child(5){animation-delay:.28s}
+section.c h3{font-size:23px;margin:12px 0 6px;display:flex;gap:10px;align-items:center}
+section.c ul{margin:4px 0 0;padding-left:22px}
+section.c li{margin:8px 0}
+.chk{list-style:none;padding:0!important}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.chk input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:30px 16px 50px}
+dialog{max-width:520px;width:calc(100% - 28px);border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:22px;font:inherit;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,14,40,.65);backdrop-filter:blur(3px)}
+dialog input{width:100%;min-height:52px;font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);margin:8px 0}
+dialog ol{padding-left:22px;font-size:17px}
+a{color:var(--teal);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3B8F"/><stop offset="1" stop-color="#141B45"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><path d="M9 39Q32 9 55 39" stroke="#F0A91D" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M21 29.5V39M32 25V39M43 29.5V39" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M7 39H57" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M12 48q5-4.5 10 0t10 0 10 0 10 0" stroke="#4FD1B0" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M17 55q5-4 10 0t10 0 10 0" stroke="#4FD1B0" stroke-opacity=".5" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+  <div class="brand"><h1>सरळसेतू</h1><small>SaralSetu · Plain words for every family</small></div>
+  <button class="btn sm hide" id="setBtn" aria-label="Settings / सेटिंग्ज">⚙ API Key</button>
+</header>
+<div class="warn"><p><b>⚕ सूचना / Notice:</b> हे साधन फक्त समजून घेण्यासाठी आहे; ते परवानाधारक डॉक्टरांच्या सल्ल्याला पर्याय नाही. कोणतेही औषध किंवा निर्णय घेण्यापूर्वी डॉक्टरांना किंवा संबंधित कार्यालयाला विचारा. This tool is for understanding only and does not replace a licensed doctor or official advice.</p></div>
+
+<main>
+  <section class="hero">
+    <h2>तुमचा कागद,<br>सोप्या भाषेत.</h2>
+    <p>औषधाची चिट्ठी, रक्ताचा अहवाल किंवा सरकारी पत्र — फोटो काढा, आम्ही समजावून सांगतो.</p>
+    <ul class="tags"><li>🔒 खाजगी</li><li>🆓 मोफत</li><li>🔊 आवाजासह</li></ul>
+  </section>
+
+  <p class="step"><b>१</b> भाषा निवडा</p>
+  <div class="seg" role="group" aria-label="भाषा / Language">
+    <button data-l="mr" aria-pressed="true">मराठी</button>
+    <button data-l="hi" aria-pressed="false">हिंदी</button>
+    <button data-l="en" aria-pressed="false">English</button>
+  </div>
+
+  <p class="step"><b>२</b> कागद द्या</p>
+  <div class="tabs" role="group">
+    <button id="tPhoto" aria-pressed="true">📷 फोटो</button>
+    <button id="tText" aria-pressed="false">✍ मजकूर</button>
+  </div>
+  <div id="pPhoto">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" multiple>
+      <span id="dropTxt" style="font-size:22px;font-weight:800">📷 फोटो काढा / निवडा</span>
+      <span class="lead" style="margin:0;font-size:16px">Take or choose one or more clear photos (all pages)</span>
+      
+    </label>
+    <div id="thumbs" class="thumbs"></div>
+  </div>
+  <div id="pText" class="hide">
+    <textarea id="txt" placeholder="Paste English text here… / इथे इंग्रजी मजकूर पेस्ट करा…" aria-label="Document text"></textarea>
+  </div>
+
+  <div class="demo">
+    <p>🧪 आधी नमुना वापरून पहा (Demo):</p>
+    <div class="chips">
+      <button class="btn sm" data-d="lab">🩸 रक्त तपासणी अहवाल / Blood report</button>
+      <button class="btn sm" data-d="rx">💊 औषधाची चिट्ठी / Prescription</button>
+      <button class="btn sm" data-d="gov">🏛 सरकारी योजना पत्र / Scheme notice</button>
+    </div>
+  </div>
+
+  <p class="step"><b>३</b> समजून घ्या</p>
+  <button class="btn main" id="go">समजावून सांगा / Explain</button>
+  <div id="err" class="hide" role="alert"></div>
+  <div id="spin" class="spin hide" role="status"><i></i><br>वाचत आहे… थोडा वेळ थांबा</div>
+  <div id="out" class="hide" aria-live="polite">
+    <div class="bar">
+      <button class="btn" id="listen">🔊 ऐका / Listen</button>
+      <button class="btn" id="again">↺ नवीन कागद</button>
+    </div>
+    <div id="voiceTip" class="tip hide" role="status"><span>🔈 मराठी आवाज ऐकण्यासाठी फोनच्या <b>Settings → Language → Text-to-speech</b> मध्ये <b>“Marathi (India)”</b> सुरू करा. <br><small>To hear Marathi, enable “Marathi (India)” in your phone’s Text-to-Speech settings.</small></span><button id="tipX" aria-label="Close">✕</button></div>
+    <div id="cards"></div>
+  </div>
+</main>
+<footer>SaralSetu • Made for Maharashtra families • Free &amp; open<br>Photos and text are sent to Google Gemini only to explain them. We do not store them.<br><a href="/privacy.html">Privacy / गोपनीयता</a></footer>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">Your own API key (optional)</h3>
+  <p style="margin:0 0 6px;font-size:16px">The app already works without a key. Add your own only if the shared service is busy.</p>
+  <ol>
+    <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li>
+    <li>Sign in → <b>Create API key</b> → copy it</li>
+    <li>Paste below. It stays in this browser only.</li>
+  </ol>
+  <input id="key" type="password" placeholder="AIza…" autocomplete="off" aria-label="API key">
+  <div style="display:flex;gap:8px"><button class="btn" id="save" style="flex:1">Save</button><button class="btn" id="clr">Clear</button><button class="btn" id="cls">Close</button></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const T={
+ mr:{t:['सारांश','महत्त्वाचे मुद्दे','पुढे काय करावे?','डॉक्टरांना / अधिकाऱ्यांना विचारण्याचे प्रश्न'],name:'Marathi (मराठी)',v:'mr-IN',go:'समजावून सांगा',urg:'⚠ तातडीने डॉक्टरांना भेटा',ph:'📷 फोटो काढा / निवडा',wait:'वाचत आहे… थोडा वेळ थांबा',ls:'🔊 ऐका',st:'⏹ थांबवा',nk:'सेवा सध्या उपलब्ध नाही. इंटरनेट तपासा आणि थोड्या वेळाने पुन्हा प्रयत्न करा.',nd:'फोटो निवडा किंवा मजकूर टाका.'},
+ hi:{t:['सारांश','मुख्य बातें','आगे क्या करें?','डॉक्टर / अधिकारी से पूछने के प्रश्न'],name:'Hindi (हिंदी)',v:'hi-IN',go:'समझाइए',urg:'⚠ तुरंत डॉक्टर से मिलें',ph:'📷 फोटो लें / चुनें',wait:'पढ़ रहे हैं… कृपया रुकें',ls:'🔊 सुनें',st:'⏹ रोकें',nk:'सेवा अभी उपलब्ध नहीं है। इंटरनेट जाँचें और थोड़ी देर बाद फिर कोशिश करें।',nd:'फोटो चुनें या टेक्स्ट डालें।'},
+ en:{t:['Summary','Key details','What to do next','Questions to ask your doctor / officer'],name:'Simple English',v:'en-IN',go:'Explain',urg:'⚠ See a doctor soon',ph:'📷 Take / choose photo',wait:'Reading… please wait',ls:'🔊 Listen',st:'⏹ Stop',nk:'The service is not available right now. Check your internet and try again shortly.',nd:'Choose a photo or enter text.'}
+};
+const SAMPLES={
+lab:"CITY LAB — COMPLETE BLOOD COUNT\nPatient: Sunita P., 34 F\nHemoglobin 9.8 g/dL (12.0-15.0) LOW\nRBC 3.9 mill/uL (3.8-4.8)\nMCV 72 fL (80-100) LOW\nWBC 7,200 /uL (4,000-11,000)\nPlatelets 2.1 lakh/uL (1.5-4.0)\nComment: Microcytic hypochromic picture, suggestive of iron deficiency.",
+rx:"Dr. A. Kulkarni MBBS\nRx:\n1. Tab Paracetamol 500mg 1-0-1 x 3 days (after food)\n2. Cap Amoxicillin 500mg 1-1-1 x 5 days\n3. ORS sachet in 1L water, sip through the day\nReview after 5 days if fever persists.",
+gov:"OFFICE OF THE TALUKA HEALTH OFFICER\nNOTICE: Eligible families may enrol for health insurance cover of up to Rs. 5,00,000 per year for listed hospital treatments. Submit Aadhaar card, ration card and income certificate at the Taluka office before 30 December. Incomplete forms will not be processed."};
+const DEMO={
+lab:{mr:{s:"हा तुमचा रक्त तपासणी (CBC) अहवाल आहे. यात रक्त कमी (अ‍ॅनिमिया) असल्याचे दिसते, बहुतेक लोहाच्या कमतरतेमुळे.",k:["हिमोग्लोबिन 9.8 — कमी (हवे 12–15). म्हणजे अशक्तपणा, थकवा येऊ शकतो.","MCV 72 — रक्तपेशी लहान आहेत; लोहाची कमतरता दर्शवते.","पांढऱ्या पेशी आणि प्लेटलेट्स — सामान्य आहेत, काळजी नाही."],n:["डॉक्टरांना हा अहवाल दाखवा.","पालेभाज्या, डाळी, गूळ, लिंबू असलेला आहार घ्या.","डॉक्टरांनी सांगितल्याशिवाय लोहाच्या गोळ्या सुरू करू नका."],q:["माझ्या अ‍ॅनिमियाचे कारण काय आहे?","लोहाच्या गोळ्या किती दिवस घ्याव्यात?","हिमोग्लोबिन पुन्हा कधी तपासावे?"],u:false},
+hi:{s:"यह आपकी खून की जाँच (CBC) की रिपोर्ट है। इसमें खून की कमी (एनीमिया) दिखती है, संभवतः आयरन की कमी से।",k:["हीमोग्लोबिन 9.8 — कम है (सामान्य 12–15)। कमज़ोरी और थकान हो सकती है।","MCV 72 — खून की कोशिकाएँ छोटी हैं; आयरन की कमी का संकेत।","सफेद कोशिकाएँ और प्लेटलेट्स — सामान्य हैं, चिंता नहीं।"],n:["यह रिपोर्ट डॉक्टर को दिखाएँ।","हरी सब्ज़ियाँ, दालें, गुड़ और नींबू खाएँ।","डॉक्टर की सलाह बिना आयरन की गोलियाँ शुरू न करें।"],q:["मुझे एनीमिया क्यों हुआ?","आयरन की गोलियाँ कितने दिन लेनी हैं?","हीमोग्लोबिन दोबारा कब जँचवाएँ?"],u:false},
+en:{s:"This is a blood count (CBC) report. It shows low blood (anaemia), most likely from low iron.",k:["Hemoglobin 9.8 is LOW (normal 12–15): can cause tiredness and weakness.","MCV 72 is low: red cells are small, a sign of iron deficiency.","White cells and platelets are normal, so no worry there."],n:["Show this report to your doctor.","Eat leafy greens, lentils, jaggery and lemon.","Do not start iron tablets without a doctor's advice."],q:["What is causing my anaemia?","How long should I take iron tablets?","When should I repeat the test?"],u:false}},
+rx:{mr:{s:"ही ताप आणि संसर्गासाठीची औषधांची चिट्ठी आहे. तीन औषधे आहेत: ताप-वेदनेची, जंतूविरोधी (अँटिबायोटिक) आणि ORS.",k:["पॅरासिटामॉल 500 — सकाळी 1, रात्री 1, जेवणानंतर, 3 दिवस. (1-0-1 म्हणजे सकाळ-दुपार-रात्र)","अमॉक्सिसिलिन 500 — दिवसातून 3 वेळा, 5 दिवस पूर्ण घ्या, बरे वाटले तरी.","ORS — 1 लिटर पाण्यात मिसळून दिवसभर थोडे थोडे प्या."],n:["औषधे वेळेवर आणि पूर्ण कोर्स घ्या.","भरपूर पाणी प्या, विश्रांती घ्या.","5 दिवसांनंतर ताप राहिल्यास डॉक्टरांकडे जा."],q:["अँटिबायोटिकमुळे अ‍ॅलर्जी झाल्यास काय करावे?","ताप किती असल्यास लगेच यावे?","औषधे रिकाम्या पोटी घेऊ शकतो का?"],u:false},
+hi:{s:"यह बुखार और संक्रमण की दवाओं की पर्ची है। तीन चीज़ें हैं: बुखार-दर्द की दवा, एंटीबायोटिक और ORS।",k:["पैरासिटामॉल 500 — सुबह 1, रात 1, खाने के बाद, 3 दिन। (1-0-1 यानी सुबह-दोपहर-रात)","एमोक्सिसिलिन 500 — दिन में 3 बार, 5 दिन पूरा करें, ठीक लगे तब भी।","ORS — 1 लीटर पानी में घोलकर दिन भर घूँट-घूँट पिएँ।"],n:["दवा समय पर लें और कोर्स पूरा करें।","खूब पानी पिएँ, आराम करें।","5 दिन बाद भी बुखार रहे तो डॉक्टर को दिखाएँ।"],q:["एंटीबायोटिक से एलर्जी हो तो क्या करें?","कितने बुखार पर तुरंत आना चाहिए?","क्या दवा खाली पेट ले सकते हैं?"],u:false},
+en:{s:"This is a prescription for fever and infection. It has three items: a fever/pain tablet, an antibiotic and ORS.",k:["Paracetamol 500: morning and night, after food, for 3 days (1-0-1 = morning-noon-night).","Amoxicillin 500: 3 times a day, finish all 5 days even if you feel better.","ORS: mix in 1 litre of water and sip all day."],n:["Take medicines on time and finish the course.","Drink plenty of fluids and rest.","See the doctor if fever continues after 5 days."],q:["What if I get a rash or allergy from the antibiotic?","At what temperature should I come back at once?","Can I take these on an empty stomach?"],u:false}},
+gov:{mr:{s:"हे तालुका आरोग्य कार्यालयाचे पत्र आहे. पात्र कुटुंबांना वर्षाला ५ लाख रुपयांपर्यंत आरोग्य विमा कवच मिळू शकते.",k:["कवच: वर्षाला ₹5,00,000 पर्यंत, निवडक रुग्णालयातील उपचारांसाठी.","लागणारी कागदपत्रे: आधार कार्ड, रेशन कार्ड, उत्पन्नाचा दाखला.","शेवटची तारीख: 30 डिसेंबर. अपूर्ण अर्ज स्वीकारले जाणार नाहीत."],n:["तिन्ही कागदपत्रांच्या झेरॉक्स काढा.","30 डिसेंबरपूर्वी तालुका कार्यालयात अर्ज द्या.","पोचपावती घेऊन ठेवा."],q:["आमचे कुटुंब पात्र आहे का?","कोणती रुग्णालये यादीत आहेत?","अर्जासाठी काही शुल्क आहे का?"],u:false},
+hi:{s:"यह तालुका स्वास्थ्य कार्यालय का पत्र है। पात्र परिवारों को साल में 5 लाख रुपये तक का स्वास्थ्य बीमा कवर मिल सकता है।",k:["कवर: साल में ₹5,00,000 तक, चुनिंदा अस्पतालों के इलाज के लिए।","ज़रूरी कागज़: आधार कार्ड, राशन कार्ड, आय प्रमाण पत्र।","आखिरी तारीख: 30 दिसंबर। अधूरे फॉर्म स्वीकार नहीं होंगे।"],n:["तीनों कागज़ों की फोटोकॉपी बनवाएँ।","30 दिसंबर से पहले तालुका कार्यालय में फॉर्म जमा करें।","जमा करने की रसीद ज़रूर लें।"],q:["क्या हमारा परिवार पात्र है?","कौन-से अस्पताल सूची में हैं?","क्या फॉर्म के लिए कोई शुल्क है?"],u:false},
+en:{s:"This is a notice from the Taluka Health Office. Eligible families can get health insurance cover of up to Rs 5 lakh a year.",k:["Cover: up to ₹5,00,000 per year for listed hospital treatments.","Documents needed: Aadhaar card, ration card, income certificate.","Deadline: 30 December. Incomplete forms will be rejected."],n:["Photocopy all three documents.","Submit the form at the Taluka office before 30 December.","Keep the receipt you are given."],q:["Is our family eligible?","Which hospitals are on the list?","Is there any fee for applying?"],u:false}}};
+
+const SPEECH={
+lab:{mr:"तुमचे रक्त थोडे कमी आहे, याला ॲनिमिया म्हणतात. म्हणून थकवा वाटतो, अंगात त्राण नसल्यासारखं वाटतं. पण घाबरू नका, हे लोह कमी असल्यामुळे होतं. हा रिपोर्ट डॉक्टरांना दाखवा, आणि ते सांगतील तेव्हाच गोळ्या घ्या. रोज पालेभाज्या, डाळ आणि गूळ खा.",hi:"आपके खून में थोड़ी कमी है, जिसे कमज़ोरी या एनीमिया कहते हैं। इससे थकान लग सकती है। घबराइए मत, यह आम तौर पर आयरन की कमी से होता है। यह रिपोर्ट डॉक्टर को दिखाइए, और वे कहें तभी गोलियाँ लीजिए। हरी सब्ज़ियाँ, दालें और गुड़ खाइए।",en:"Your blood count is a little low, which can make you feel tired. Please don't worry, it is usually because of low iron. Show this report to your doctor, and take tablets only when they advise. Eat leafy greens, dal and jaggery."},
+rx:{mr:"ही औषधं ताप आणि जंतूंच्या त्रासासाठी आहेत. ताप कमी करणारी गोळी, सकाळी एक आणि रात्री एक, जेवल्यानंतर घ्या. दुसरी गोळी जंतू मारणारी आहे, ती दिवसातून तीन वेळा घ्या. पाच दिवस पूर्ण घ्या, बरं वाटलं तरी बंद करू नका. पाणी भरपूर प्या. पाच दिवसांनी ताप राहिला, तर पुन्हा डॉक्टरांना भेटा.",hi:"ये बुखार और संक्रमण की दवाएँ हैं। बुखार की गोली सुबह और रात, खाने के बाद लीजिए। जीवाणु की दवा दिन में तीन बार लीजिए, और पाँच दिन पूरी कीजिए, ठीक लगे तब भी। खूब पानी पिएँ। पाँच दिन बाद बुखार रहे, तो डॉक्टर को दिखाइए।",en:"These medicines are for fever and infection. Take the fever tablet morning and night, after food. Take the antibiotic three times a day, and finish all five days, even if you feel better. Drink plenty of water. If the fever stays after five days, please see the doctor."},
+gov:{mr:"हे आरोग्य विम्याचं पत्र आहे. पात्र कुटुंबाला वर्षाला पाच लाख रुपयांपर्यंत उपचाराचा खर्च मिळू शकतो. आधार कार्ड, रेशन कार्ड, आणि उत्पन्नाचा दाखला घ्या, आणि तीस डिसेंबरच्या आधी, तालुका ऑफिसमध्ये जा. फॉर्म पूर्ण भरा, आणि पावती नीट जपून ठेवा.",hi:"यह स्वास्थ्य बीमा का पत्र है। पात्र परिवार को साल में पाँच लाख रुपये तक का इलाज मिल सकता है। आधार कार्ड, राशन कार्ड और आय प्रमाण पत्र लेकर, तीस दिसंबर से पहले तालुका कार्यालय जाइए। फॉर्म पूरा भरिए, और रसीद संभालकर रखिए।",en:"This is a health insurance notice. An eligible family can get treatment worth up to five lakh rupees a year. Take your Aadhaar card, ration card and income certificate to the Taluka office before 30 December. Fill the form completely, and keep the receipt safe."}};
+const dm=(id,l)=>Object.assign({sp:SPEECH[id][l]},DEMO[id][l]);
+let imgs=[],cur=null,lang='mr',mode='photo',demoId=null,speaking=false,last=null;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$('#go').textContent=l==='en'?'Explain':T[l].go+' / Explain';drawThumbs();stop()}
+function setMode(m){mode=m;$('#tPhoto').setAttribute('aria-pressed',m==='photo');$('#tText').setAttribute('aria-pressed',m==='text');$('#pPhoto').classList.toggle('hide',m!=='photo');$('#pText').classList.toggle('hide',m!=='text')}
+function showErr(m){const e=$('#err');e.textContent=m;e.classList.toggle('hide',!m)}
+
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(last&&last.demo){render(dm(last.demo,lang))}else if(last&&last.l!==lang&&last.ctx){run(true)}});
+$('#tPhoto').onclick=()=>setMode('photo');$('#tText').onclick=()=>setMode('text');
+$('#txt').oninput=()=>{demoId=null};
+$('#setBtn').onclick=()=>{$('#key').value=store.get('ss_key')||'';$('#dlg').showModal()};
+$('#cls').onclick=()=>$('#dlg').close();
+$('#save').onclick=()=>{store.set('ss_key',$('#key').value.trim());$('#dlg').close()};
+$('#clr').onclick=()=>{store.del('ss_key');$('#key').value=''};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{demoId=b.dataset.d;imgs=[];drawThumbs();$('#txt').value=SAMPLES[demoId];setMode('text');showErr('');run()});
+$('#again').onclick=()=>{stop();last=null;imgs=[];drawThumbs();demoId=null;$('#txt').value='';$('#out').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'})};
+$('#go').onclick=()=>run();
+
+function compress(f){return new Promise(res=>{const r=new FileReader();r.onerror=()=>res(null);r.onload=()=>{const im=new Image();im.onerror=()=>res(null);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.8);res({url:u,b64:u.split(',')[1]})};im.src=r.result};r.readAsDataURL(f)})}
+async function addFiles(list){
+  demoId=null;showErr('');
+  const all=Array.from(list).filter(f=>/^image\//.test(f.type));
+  for(const f of all){const m=await compress(f);if(m)imgs.push(m)}
+  drawThumbs();
+}
+function drawThumbs(){
+  $('#thumbs').innerHTML=imgs.map((m,i)=>'<div class="th"><img src="'+m.url+'" alt="Photo '+(i+1)+'"><button class="x" data-i="'+i+'" aria-label="Remove photo '+(i+1)+'">✕</button></div>').join('');
+  $('#dropTxt').textContent=imgs.length?'➕ '+({mr:'आणखी फोटो जोडा',hi:'और फोटो जोड़ें',en:'Add more photos'})[lang]+' ('+imgs.length+')':T[lang].ph;
+}
+$('#thumbs').onclick=e=>{const b=e.target.closest('.x');if(b){imgs.splice(+b.dataset.i,1);drawThumbs()}};
+$('#file').onchange=e=>{addFiles(e.target.files).then(()=>{e.target.value=''})};
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?e.clipboardData.items:[])].filter(i=>i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);if(f.length){setMode('photo');addFiles(f)}}); // Ctrl+V / long-press paste of images
+
+function buildPrompt(){return `You are SaralSetu, a warm, patient community health and civic guide helping low-literacy families in Maharashtra, India understand documents (medical reports, prescriptions, government notices/schemes).
+Explain in ${T[lang].name}, using very simple everyday words, short sentences and a kind tone. Keep medical terms in brackets only if helpful.
+If several images are given, they are pages or parts of the same document (or closely related papers): read all of them and explain them together as one. Rules: Do NOT diagnose and do NOT change or recommend doses; only explain what the document says. For lab values, say whether each abnormal value is low/high versus the printed range and what it may mean in simple terms. For prescriptions, explain timing (e.g. 1-0-1 = morning-noon-night) and course length. For government documents, explain eligibility, documents needed and deadlines. If anything looks dangerous or urgent, set "urgent" to true. Also write "speech_text": a warm spoken paragraph of 4 to 6 short sentences, as if a kind doctor or community health worker is explaining face-to-face to an elderly person. It will be read aloud by a text-to-speech voice, so: skip medical jargon, test codes, numbers-heavy lists and long lists of medicine names (say "the fever tablet" or "the antibiotic" instead); give only the core takeaway and what the person must do next; use simple everyday words, plain digits-free phrasing where possible, and natural punctuation (full stops and commas) so the voice pauses naturally. No bullet points, no emojis, no symbols, no brackets. Write numbers as words (e.g. five lakh rupees, thirty December) so they are pronounced correctly.${lang==='mr'?' STRICT MARATHI RULES for speech_text: you are a native Marathi speaker from Maharashtra and a local health communicator; explain exactly as a kind family doctor or village health worker would say it face-to-face to an elder in Pune or rural Maharashtra. (1) Colloquial spoken Marathi (बोलीभाषा) only: no bookish, formal or government Marathi, no Hindi words (not "बहुत", "ज़रूर", "लेकिन", "इसलिए"). Use spoken forms like होतं, बरं वाटलं, करा, घ्या, जा. Use the respectful तुम्ही form. (2) Everyday vocabulary: ताप (not ज्वर), गोळी (not औषधोपचार), रक्त कमी / ॲनिमिया, तपासणी, जेवल्यानंतर, पाणी; say डॉक्टर, रिपोर्ट, फॉर्म, कार्ड, ऑफिस the way people actually say them. Never use medicine brand or chemical names; say "ताप कमी करणारी गोळी" or "जंतू मारणारी गोळी". (3) Short chunks for text-to-speech: one idea per sentence, about 6 to 12 words each, separated by commas and full stops so the voice pauses; never one long sentence. End with the clearest thing the person must do. Example of the right style: "तुमचे रक्त थोडे कमी आहे, याला ॲनिमिया म्हणतात. म्हणून थकवा वाटतो. पण घाबरू नका. हा रिपोर्ट डॉक्टरांना दाखवा, आणि ते सांगतील तेव्हाच गोळ्या घ्या."':''} If the content is unreadable or not a medical/government document, set "error" to a short friendly message in the same language and leave other fields empty.
+Return ONLY valid JSON, no markdown, with this exact shape:
+{"error":"","urgent":false,"speech_text":"the spoken paragraph described above","summary":"exactly 2 short sentences: what is this document","key_points":["3-6 bullets: abnormal readings / medicine timings / eligibility"],"next_steps":["3-5 clear action items"],"questions":["2-3 smart questions to ask the doctor or local office"]}`}
+
+// Tried in order; the first one that works is remembered. Edit this list if Google retires a model.
+const MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.6-flash','gemini-2.5-flash'];
+const G='https://generativelanguage.googleapis.com/v1beta/models/';
+const BUSY='सेवा सध्या खूप व्यस्त आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा. / सेवा अभी बहुत व्यस्त है, कृपया थोड़ी देर बाद फिर कोशिश करें. / The service is busy right now, please try again in a few minutes.';
+let noProxy=false;
+// With your own key → call Google directly. Otherwise → call the site's own /api/gemini function (shared key on the server).
+async function gem(m,body){
+  const key=store.get('ss_key');
+  if(key)return fetch(G+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+  const r=await fetch('/api/gemini?model='+encodeURIComponent(m),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>null);
+  if(!r||(r.status===404&&!r.headers.get('x-saralsetu'))){noProxy=true;return null} // function not deployed here
+  return r;
+}
+// Any number of photos: if the total is too big for the server, every photo is automatically shrunk until it fits.
+async function fitPhotos(){
+  const lim=store.get('ss_key')?15e6:4.3e6;
+  let b=imgs.map(m=>m.b64);const size=()=>b.reduce((a,x)=>a+x.length,0);
+  for(const [d,q] of [[1100,.7],[900,.6],[720,.5],[560,.45],[440,.4]]){
+    if(size()<=lim)break;
+    b=await Promise.all(imgs.map(m=>new Promise(res=>{const im=new Image();im.onerror=()=>res(m.b64);im.onload=()=>{const k=Math.min(1,d/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q).split(',')[1])};im.src=m.url})));
+  }
+  if(size()>lim)throw new Error('एकदम खूप फोटो आहेत; दोन भागांत पाठवा. / Too many photos at once; send them in two batches.');
+  return b;
+}
+async function callGemini(){
+  const pics=await fitPhotos();
+  const parts=[{text:buildPrompt()}];
+  const txt=$('#txt').value.trim();
+  pics.forEach(b=>parts.push({inline_data:{mime_type:'image/jpeg',data:b}}));
+  if(txt)parts.push({text:'Document text:\n'+txt});
+  const body={contents:[{role:'user',parts}],generationConfig:{temperature:.3,responseMimeType:'application/json'}};
+  const order=[store.get('ss_model'),...MODELS].filter((m,i,a)=>m&&a.indexOf(m)===i);
+  let lastErr='Gemini request failed',busy=false;
+  for(const m of order){
+    const res=await gem(m,body);
+    if(!res)throw new Error(T[lang].nk);
+    const j=await res.json().catch(()=>({}));
+    if(res.ok){
+      const t=(((j.candidates||[])[0]||{}).content||{parts:[]}).parts.map(p=>p.text||'').join('');
+      const r=JSON.parse(t.replace(/```json|```/g,'').trim());
+      store.set('ss_model',m);
+      return {s:r.summary,k:r.key_points,n:r.next_steps,q:r.questions,u:!!r.urgent,e:r.error,sp:r.speech_text};
+    }
+    lastErr=(j.error&&j.error.message)||('HTTP '+res.status);
+    if(res.status===429)busy=true;
+    if(res.status===404||res.status===403||res.status===429)continue; // retired / unavailable / quota → next model
+    throw new Error(lastErr);
+  }
+  throw new Error(busy?BUSY:lastErr);
+}
+
+async function run(re){
+  showErr('');stop();
+  if(demoId){last={demo:demoId,l:lang};render(dm(demoId,lang));return}
+  const hasIn=imgs.length||$('#txt').value.trim();
+  if(!hasIn){showErr(T[lang].nd);return}
+  $('#out').classList.add('hide');$('#spin').classList.remove('hide');$('#spin').lastChild.textContent=T[lang].wait;$('#go').disabled=true;
+  try{const r=await callGemini();if(r.e){showErr(r.e);return}last={r,l:lang,ctx:true};render(r)}
+  catch(e){showErr('⚠ '+e.message)}
+  finally{$('#spin').classList.add('hide');$('#go').disabled=false}
+}
+
+function render(r){
+  if(!r){if(last&&last.ctx)run(true);return}
+  cur=r;const t=T[lang].t,ul=a=>'<ul>'+(a||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const chk='<ul class="chk">'+(r.n||[]).map(x=>'<li><label><input type="checkbox"><span>'+esc(x)+'</span></label></li>').join('')+'</ul>';
+  $('#cards').innerHTML=(r.u?'<div class="urgent">'+T[lang].urg+'</div>':'')+
+   '<section class="c" style="--c:#1B2559"><h3>📄 '+t[0]+'</h3><p>'+esc(r.s)+'</p></section>'+
+   '<section class="c" style="--c:#F0A91D"><h3>🔎 '+t[1]+'</h3>'+ul(r.k)+'</section>'+
+   '<section class="c" style="--c:#0E7C66"><h3>✅ '+t[2]+'</h3>'+chk+'</section>'+
+   '<section class="c" style="--c:#8A4FD6"><h3>❓ '+t[3]+'</h3>'+ul(r.q)+'</section>';
+  $('#listen').textContent=T[lang].ls;$('#out').classList.remove('hide');
+  $('#out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- Text-to-speech ----------
+   1) Natural Gemini voice (needs API key; supports Hindi, Marathi, English)
+   2) Fallback: browser voices (works offline / in Demo Mode)            */
+const VOICES=[['gemini-3.8-flash-tts','Sulafat',1,1],['gemini-3.8-flash-tts','Kore',1,1],['gemini-3.8-flash-lite-tts','Kore',1,1],['gemini-3.8-flash-lite-tts','Kore',0,1],['gemini-3.8-flash-lite-tts','Kore',0,0]]; // [model, voice, send style?, send languageCode?]
+const LC={mr:'mr-IN',hi:'hi-IN',en:'en-IN'};
+const STYLES={
+ mr:'Speak in natural, native Marathi exactly as a Marathi person from Maharashtra (Nashik or Pune) speaks, with authentic Marathi pronunciation and sing-song intonation. It must NOT sound like Hindi: pronounce Marathi letters like ळ, च, ज, झ the Marathi way. Speak slowly, warmly and gently, like a kind family doctor talking to an elderly villager, with clear pauses between sentences.',
+ hi:'Speak in natural, native Hindi. Speak slowly, warmly and gently, like a kind family doctor talking to an elderly person, with clear pauses between sentences.',
+ en:'Speak in clear, simple Indian English. Speak slowly, warmly and gently, like a kind family doctor talking to an elderly person, with clear pauses between sentences.'};
+const ttsCache={};let audioEl=null,ttsSeq=0,pinned=[];
+const NOVOICE='या फोनमध्ये हिंदी/मराठी आवाज नाही. Settings → Language → Text-to-speech मध्ये Hindi voice डाउनलोड करा, किंवा ⚙ मध्ये API Key टाकून नैसर्गिक आवाज वापरा. / No Hindi or Marathi voice found: install one in your phone\'s Text-to-speech settings, or add an API key for the natural voice.';
+
+function stop(){ttsSeq++;if('speechSynthesis' in window)speechSynthesis.cancel();pinned=[];if(audioEl){audioEl.pause();audioEl=null}speaking=false;const b=$('#listen');if(b)b.textContent=T[lang].ls}
+function wavBlob(pcm,rate){const b=new ArrayBuffer(44+pcm.length),d=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');d.setUint32(4,36+pcm.length,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,pcm.length,true);new Uint8Array(b,44).set(pcm);return new Blob([b],{type:'audio/wav'})}
+
+async function geminiVoice(text){
+  if(noProxy&&!store.get('ss_key'))return null;
+  const ck=lang+'|'+text;if(ttsCache[ck])return ttsCache[ck];
+  for(const [m,v,st,lc] of VOICES){
+    try{
+      const part={text};if(st)part.speech_metadata={style:STYLES[lang]};const sc={voiceConfig:{voice:v}};if(lc)sc.languageCode=LC[lang];
+      const res=await gem(m,{contents:[{role:'user',parts:[part]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:sc}});if(!res)return null;
+      if(res.status===429)break; // quota used up → don't hammer the API
+      if(!res.ok)continue;
+      const j=await res.json();
+      const p=(((j.candidates||[])[0]||{}).content||{parts:[]}).parts.find(x=>x.inlineData||x.inline_data);
+      if(!p)continue;
+      const d=p.inlineData||p.inline_data,raw=Uint8Array.from(atob(d.data),c=>c.charCodeAt(0)),mt=d.mimeType||d.mime_type||'';
+      const blob=/wav/i.test(mt)?new Blob([raw],{type:'audio/wav'}):wavBlob(raw,+((mt.match(/rate=(\d+)/)||[])[1]||24000));
+      return ttsCache[ck]=URL.createObjectURL(blob);
+    }catch(e){}
+  }
+  return null;
+}
+
+// Pre-load the device's voice list on startup (browsers fill it in late, so we also listen for onvoiceschanged)
+let voiceList=[];
+function loadVoices(){try{voiceList=window.speechSynthesis.getVoices()||[]}catch(e){}}
+if('speechSynthesis' in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices}
+function voicesReady(){return new Promise(r=>{loadVoices();if(voiceList.length)return r(voiceList);const f=()=>{loadVoices();r(voiceList)};window.speechSynthesis.addEventListener('voiceschanged',f,{once:true});setTimeout(f,1500)})}
+// Marathi voice: only a real Marathi voice is accepted, never Hindi
+const marathiVoice=vs=>vs.find(v=>v.lang.replace('_','-')==='mr-IN')||vs.find(v=>v.name.toLowerCase().includes('marathi'));
+const showTip=()=>$('#voiceTip').classList.remove('hide'),hideTip=()=>$('#voiceTip').classList.add('hide');
+$('#tipX').onclick=hideTip;
+function bestVoice(vs,p,exact){const c=vs.filter(v=>{const l=v.lang.replace('_','-').toLowerCase();return l===exact.toLowerCase()||l.startsWith(p)});c.sort((x,y)=>(/google|natural|neural|online/i.test(y.name)?1:0)-(/google|natural|neural|online/i.test(x.name)?1:0));return c[0]}
+
+async function browserSpeak(sp,id){
+  const vs=await voicesReady();if(id!==ttsSeq)return;
+  let code=T[lang].v,v;
+  if(lang==='mr'){
+    v=marathiVoice(vs);
+    if(!v){showTip();stop();return} // no Marathi voice installed: never use Hindi, show the setup tip instead
+    code='mr-IN';
+  }else{
+    v=bestVoice(vs,code.split('-')[0],code);
+    if(!v&&lang!=='en'){showErr(NOVOICE);stop();return}
+  }
+  const chunks=sp.match(/[^.।?!]+[.।?!]*/g)||[sp];
+  speechSynthesis.cancel();
+  setTimeout(()=>{ if(id!==ttsSeq)return;
+    pinned=chunks.map((c,i)=>{const u=new SpeechSynthesisUtterance(c.trim());u.lang=code;if(v)u.voice=v;u.rate=0.92;u.pitch=1;
+      u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'){if(lang==='mr')showTip();else showErr(lang==='en'?'Voice error: '+e.error:NOVOICE);stop()}};
+      if(i===chunks.length-1)u.onend=()=>{if(id===ttsSeq){speaking=false;$('#listen').textContent=T[lang].ls}};
+      return u}); // kept in `pinned` so the browser doesn't garbage-collect them mid-speech
+    pinned.forEach(u=>speechSynthesis.speak(u));
+    $('#listen').textContent=T[lang].st;
+  },150);
+}
+
+$('#listen').onclick=async()=>{
+  if(speaking){stop();return}
+  if(!cur)return;showErr('');hideTip();
+  let sp=(cur.sp||'').replace(/[*_#•→✅📄🔎❓⚠₹]/g,' ').replace(/\s+/g,' ').trim();
+  if(!sp)sp=((cur.s||'')+' '+((cur.n||[])[0]||'')).trim();
+  const id=++ttsSeq;speaking=true;$('#listen').textContent='⏳ …';
+  const url=await geminiVoice(sp);
+  if(id!==ttsSeq)return;
+  if(url){
+    audioEl=new Audio(url);
+    audioEl.onended=()=>{if(id===ttsSeq){speaking=false;audioEl=null;$('#listen').textContent=T[lang].ls}};
+    try{await audioEl.play();$('#listen').textContent=T[lang].st;return}catch(e){audioEl=null}
+  }
+  if(!('speechSynthesis' in window)){showErr('Your browser cannot read aloud.');stop();return}
+  browserSpeak(sp,id);
+};
+if(/[?&]dev=1/.test(location.search))$('#setBtn').classList.remove('hide'); // you can open yoursite.com/?dev=1 to paste a personal test key
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+setLang('mr');
+</script>
+</body>
+</html>
