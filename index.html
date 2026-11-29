@@ -227,19 +227,29 @@ document.addEventListener('paste',e=>{const f=[...(e.clipboardData?e.clipboardDa
 function buildPrompt(){return `You are SaralSetu, a warm, patient community health and civic guide helping low-literacy families in Maharashtra, India understand documents (medical reports, prescriptions, government notices/schemes).
 Explain in ${T[lang].name}, using very simple everyday words, short sentences and a kind tone. Keep medical terms in brackets only if helpful.
 If several images are given, they are pages or parts of the same document (or closely related papers): read all of them and explain them together as one. Rules: Do NOT diagnose and do NOT change or recommend doses; only explain what the document says. For lab values, say whether each abnormal value is low/high versus the printed range and what it may mean in simple terms. For prescriptions, explain timing (e.g. 1-0-1 = morning-noon-night) and course length. For government documents, explain eligibility, documents needed and deadlines. If anything looks dangerous or urgent, set "urgent" to true. Also write "speech_text": a warm spoken paragraph of 4 to 6 short sentences, as if a kind doctor or community health worker is explaining face-to-face to an elderly person. It will be read aloud by a text-to-speech voice, so: skip medical jargon, test codes, numbers-heavy lists and long lists of medicine names (say "the fever tablet" or "the antibiotic" instead); give only the core takeaway and what the person must do next; use simple everyday words, plain digits-free phrasing where possible, and natural punctuation (full stops and commas) so the voice pauses naturally. No bullet points, no emojis, no symbols, no brackets. Write numbers as words (e.g. five lakh rupees, thirty December) so they are pronounced correctly.${lang==='mr'?' STRICT MARATHI RULES for speech_text: you are a native Marathi speaker from Maharashtra and a local health communicator; explain exactly as a kind family doctor or village health worker would say it face-to-face to an elder in Pune or rural Maharashtra. (1) Colloquial spoken Marathi (बोलीभाषा) only: no bookish, formal or government Marathi, no Hindi words (not "बहुत", "ज़रूर", "लेकिन", "इसलिए"). Use spoken forms like होतं, बरं वाटलं, करा, घ्या, जा. Use the respectful तुम्ही form. (2) Everyday vocabulary: ताप (not ज्वर), गोळी (not औषधोपचार), रक्त कमी / ॲनिमिया, तपासणी, जेवल्यानंतर, पाणी; say डॉक्टर, रिपोर्ट, फॉर्म, कार्ड, ऑफिस the way people actually say them. Never use medicine brand or chemical names; say "ताप कमी करणारी गोळी" or "जंतू मारणारी गोळी". (3) Short chunks for text-to-speech: one idea per sentence, about 6 to 12 words each, separated by commas and full stops so the voice pauses; never one long sentence. End with the clearest thing the person must do. Example of the right style: "तुमचे रक्त थोडे कमी आहे, याला ॲनिमिया म्हणतात. म्हणून थकवा वाटतो. पण घाबरू नका. हा रिपोर्ट डॉक्टरांना दाखवा, आणि ते सांगतील तेव्हाच गोळ्या घ्या."':''} If the content is unreadable or not a medical/government document, set "error" to a short friendly message in the same language and leave other fields empty.
-Return ONLY valid JSON, no markdown, with this exact shape:
+Keep every bullet and sentence short (under 20 words). Return ONLY valid JSON, no markdown, with this exact shape:
 {"error":"","urgent":false,"speech_text":"the spoken paragraph described above","summary":"exactly 2 short sentences: what is this document","key_points":["3-6 bullets: abnormal readings / medicine timings / eligibility"],"next_steps":["3-5 clear action items"],"questions":["2-3 smart questions to ask the doctor or local office"]}`}
 
 // Tried in order; the first one that works is remembered. Edit this list if Google retires a model.
-const MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.6-flash','gemini-2.5-flash'];
+const MODELS=['gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash-lite'];
 const G='https://generativelanguage.googleapis.com/v1beta/models/';
 const BUSY='सेवा सध्या खूप व्यस्त आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा. / सेवा अभी बहुत व्यस्त है, कृपया थोड़ी देर बाद फिर कोशिश करें. / The service is busy right now, please try again in a few minutes.';
+const SLOW='यास जास्त वेळ लागला. एकच स्पष्ट फोटो वापरून पहा, किंवा थोड्या वेळाने पुन्हा प्रयत्न करा. / This took too long. Try one clear photo, or try again in a few minutes.';
+// Leave empty to use the Netlify function at /api/gemini. To use a Cloudflare Worker (no 10-second limit), put its address here, e.g. 'https://saralsetu-api.yourname.workers.dev'
+const PROXY_URL='https://saralsetu-api.zaheernadaf03.workers.dev';
 let noProxy=false;
 // With your own key → call Google directly. Otherwise → call the site's own /api/gemini function (shared key on the server).
+// fetch with a time limit: if a model hangs, we give up after 25 s and treat it like a timeout (504) so the next model is tried
+async function tfetch(url,opts,ms=25000){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{return await fetch(url,{...opts,signal:c.signal})}
+  catch(e){if(e&&e.name==='AbortError')return new Response('{"error":{"message":"timeout"}}',{status:504,headers:{'x-saralsetu':'1'}});throw e}
+  finally{clearTimeout(t)}
+}
 async function gem(m,body){
   const key=store.get('ss_key');
-  if(key)return fetch(G+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
-  const r=await fetch('/api/gemini?model='+encodeURIComponent(m),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>null);
+  if(key)return tfetch(G+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+  const r=await tfetch((PROXY_URL?PROXY_URL.replace(/\/+$/,'')+'/':'/api/gemini')+'?model='+encodeURIComponent(m),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>null);
   if(!r||(r.status===404&&!r.headers.get('x-saralsetu'))){noProxy=true;return null} // function not deployed here
   return r;
 }
@@ -260,11 +270,15 @@ async function callGemini(){
   const txt=$('#txt').value.trim();
   pics.forEach(b=>parts.push({inline_data:{mime_type:'image/jpeg',data:b}}));
   if(txt)parts.push({text:'Document text:\n'+txt});
-  const body={contents:[{role:'user',parts}],generationConfig:{temperature:.3,responseMimeType:'application/json'}};
+  const bodyFor=(m,think)=>{const g={temperature:.3,responseMimeType:'application/json'};if(think)g.thinkingConfig=/^gemini-2\.5/.test(m)?{thinkingBudget:0}:{thinkingLevel:'minimal'};return {contents:[{role:'user',parts}],generationConfig:g}};
+  let timeouts=0;
   const order=[store.get('ss_model'),...MODELS].filter((m,i,a)=>m&&a.indexOf(m)===i);
   let lastErr='Gemini request failed',busy=false;
+  for(let round=0;round<2;round++){ // 2 rounds: if Google is overloaded, wait a moment and try all models once more
+  if(round)await new Promise(r=>setTimeout(r,2500));
   for(const m of order){
-    const res=await gem(m,body);
+    let res=await gem(m,bodyFor(m,true));
+    if(res&&res.status===400){const e0=await res.clone().json().catch(()=>({}));if(/think/i.test((e0.error&&e0.error.message)||''))res=await gem(m,bodyFor(m,false))}
     if(!res)throw new Error(T[lang].nk);
     const j=await res.json().catch(()=>({}));
     if(res.ok){
@@ -274,9 +288,11 @@ async function callGemini(){
       return {s:r.summary,k:r.key_points,n:r.next_steps,q:r.questions,u:!!r.urgent,e:r.error,sp:r.speech_text};
     }
     lastErr=(j.error&&j.error.message)||('HTTP '+res.status);
-    if(res.status===429)busy=true;
-    if(res.status===404||res.status===403||res.status===429)continue; // retired / unavailable / quota → next model
+    if(res.status===504&&++timeouts>=3)throw new Error(SLOW); // server stopped waiting (Netlify's ~10 s limit)
+    if(res.status===429||res.status>=500)busy=true;
+    if(res.status===404||res.status===403||res.status===429||res.status>=500)continue; // retired / unavailable / quota → next model
     throw new Error(lastErr);
+  }
   }
   throw new Error(busy?BUSY:lastErr);
 }
@@ -327,7 +343,7 @@ async function geminiVoice(text){
     try{
       const part={text};if(st)part.speech_metadata={style:STYLES[lang]};const sc={voiceConfig:{voice:v}};if(lc)sc.languageCode=LC[lang];
       const res=await gem(m,{contents:[{role:'user',parts:[part]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:sc}});if(!res)return null;
-      if(res.status===429)break; // quota used up → don't hammer the API
+      if(res.status===429||res.status===504)break; // quota used up or server timeout → don't hammer the API, use the device voice
       if(!res.ok)continue;
       const j=await res.json();
       const p=(((j.candidates||[])[0]||{}).content||{parts:[]}).parts.find(x=>x.inlineData||x.inline_data);
