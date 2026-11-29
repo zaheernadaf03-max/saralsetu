@@ -236,7 +236,7 @@ const G='https://generativelanguage.googleapis.com/v1beta/models/';
 const BUSY='सेवा सध्या खूप व्यस्त आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा. / सेवा अभी बहुत व्यस्त है, कृपया थोड़ी देर बाद फिर कोशिश करें. / The service is busy right now, please try again in a few minutes.';
 const SLOW='यास जास्त वेळ लागला. एकच स्पष्ट फोटो वापरून पहा, किंवा थोड्या वेळाने पुन्हा प्रयत्न करा. / This took too long. Try one clear photo, or try again in a few minutes.';
 // Leave empty to use the Netlify function at /api/gemini. To use a Cloudflare Worker (no 10-second limit), put its address here, e.g. 'https://saralsetu-api.yourname.workers.dev'
-const PROXY_URL='';
+const PROXY_URL='https://saralsetu-api.yourname.workers.dev';
 let noProxy=false;
 // With your own key → call Google directly. Otherwise → call the site's own /api/gemini function (shared key on the server).
 async function gem(m,body){
