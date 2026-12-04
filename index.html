@@ -185,11 +185,7 @@ gov:{mr:{s:"हे तालुका आरोग्य कार्याल�
 hi:{s:"यह तालुका स्वास्थ्य कार्यालय का पत्र है। पात्र परिवारों को साल में 5 लाख रुपये तक का स्वास्थ्य बीमा कवर मिल सकता है।",k:["कवर: साल में ₹5,00,000 तक, चुनिंदा अस्पतालों के इलाज के लिए।","ज़रूरी कागज़: आधार कार्ड, राशन कार्ड, आय प्रमाण पत्र।","आखिरी तारीख: 30 दिसंबर। अधूरे फॉर्म स्वीकार नहीं होंगे।"],n:["तीनों कागज़ों की फोटोकॉपी बनवाएँ।","30 दिसंबर से पहले तालुका कार्यालय में फॉर्म जमा करें।","जमा करने की रसीद ज़रूर लें।"],q:["क्या हमारा परिवार पात्र है?","कौन-से अस्पताल सूची में हैं?","क्या फॉर्म के लिए कोई शुल्क है?"],u:false},
 en:{s:"This is a notice from the Taluka Health Office. Eligible families can get health insurance cover of up to Rs 5 lakh a year.",k:["Cover: up to ₹5,00,000 per year for listed hospital treatments.","Documents needed: Aadhaar card, ration card, income certificate.","Deadline: 30 December. Incomplete forms will be rejected."],n:["Photocopy all three documents.","Submit the form at the Taluka office before 30 December.","Keep the receipt you are given."],q:["Is our family eligible?","Which hospitals are on the list?","Is there any fee for applying?"],u:false}}};
 
-const SPEECH={
-lab:{mr:"तुमचे रक्त थोडे कमी आहे, याला ॲनिमिया म्हणतात. म्हणून थकवा वाटतो, अंगात त्राण नसल्यासारखं वाटतं. पण घाबरू नका, हे लोह कमी असल्यामुळे होतं. हा रिपोर्ट डॉक्टरांना दाखवा, आणि ते सांगतील तेव्हाच गोळ्या घ्या. रोज पालेभाज्या, डाळ आणि गूळ खा.",hi:"आपके खून में थोड़ी कमी है, जिसे कमज़ोरी या एनीमिया कहते हैं। इससे थकान लग सकती है। घबराइए मत, यह आम तौर पर आयरन की कमी से होता है। यह रिपोर्ट डॉक्टर को दिखाइए, और वे कहें तभी गोलियाँ लीजिए। हरी सब्ज़ियाँ, दालें और गुड़ खाइए।",en:"Your blood count is a little low, which can make you feel tired. Please don't worry, it is usually because of low iron. Show this report to your doctor, and take tablets only when they advise. Eat leafy greens, dal and jaggery."},
-rx:{mr:"ही औषधं ताप आणि जंतूंच्या त्रासासाठी आहेत. ताप कमी करणारी गोळी, सकाळी एक आणि रात्री एक, जेवल्यानंतर घ्या. दुसरी गोळी जंतू मारणारी आहे, ती दिवसातून तीन वेळा घ्या. पाच दिवस पूर्ण घ्या, बरं वाटलं तरी बंद करू नका. पाणी भरपूर प्या. पाच दिवसांनी ताप राहिला, तर पुन्हा डॉक्टरांना भेटा.",hi:"ये बुखार और संक्रमण की दवाएँ हैं। बुखार की गोली सुबह और रात, खाने के बाद लीजिए। जीवाणु की दवा दिन में तीन बार लीजिए, और पाँच दिन पूरी कीजिए, ठीक लगे तब भी। खूब पानी पिएँ। पाँच दिन बाद बुखार रहे, तो डॉक्टर को दिखाइए।",en:"These medicines are for fever and infection. Take the fever tablet morning and night, after food. Take the antibiotic three times a day, and finish all five days, even if you feel better. Drink plenty of water. If the fever stays after five days, please see the doctor."},
-gov:{mr:"हे आरोग्य विम्याचं पत्र आहे. पात्र कुटुंबाला वर्षाला पाच लाख रुपयांपर्यंत उपचाराचा खर्च मिळू शकतो. आधार कार्ड, रेशन कार्ड, आणि उत्पन्नाचा दाखला घ्या, आणि तीस डिसेंबरच्या आधी, तालुका ऑफिसमध्ये जा. फॉर्म पूर्ण भरा, आणि पावती नीट जपून ठेवा.",hi:"यह स्वास्थ्य बीमा का पत्र है। पात्र परिवार को साल में पाँच लाख रुपये तक का इलाज मिल सकता है। आधार कार्ड, राशन कार्ड और आय प्रमाण पत्र लेकर, तीस दिसंबर से पहले तालुका कार्यालय जाइए। फॉर्म पूरा भरिए, और रसीद संभालकर रखिए।",en:"This is a health insurance notice. An eligible family can get treatment worth up to five lakh rupees a year. Take your Aadhaar card, ration card and income certificate to the Taluka office before 30 December. Fill the form completely, and keep the receipt safe."}};
-const dm=(id,l)=>Object.assign({sp:SPEECH[id][l]},DEMO[id][l]);
+const dm=(id,l)=>DEMO[id][l];
 let imgs=[],cur=null,lang='mr',mode='photo',demoId=null,speaking=false,last=null;
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 
@@ -226,9 +222,9 @@ document.addEventListener('paste',e=>{const f=[...(e.clipboardData?e.clipboardDa
 
 function buildPrompt(){return `You are SaralSetu, a warm, patient community health and civic guide helping low-literacy families in Maharashtra, India understand documents (medical reports, prescriptions, government notices/schemes).
 Explain in ${T[lang].name}, using very simple everyday words, short sentences and a kind tone. Keep medical terms in brackets only if helpful.
-If several images are given, they are pages or parts of the same document (or closely related papers): read all of them and explain them together as one. Rules: Do NOT diagnose and do NOT change or recommend doses; only explain what the document says. For lab values, say whether each abnormal value is low/high versus the printed range and what it may mean in simple terms. For prescriptions, explain timing (e.g. 1-0-1 = morning-noon-night) and course length. For government documents, explain eligibility, documents needed and deadlines. If anything looks dangerous or urgent, set "urgent" to true. Also write "speech_text": a warm spoken paragraph of 4 to 6 short sentences, as if a kind doctor or community health worker is explaining face-to-face to an elderly person. It will be read aloud by a text-to-speech voice, so: skip medical jargon, test codes, numbers-heavy lists and long lists of medicine names (say "the fever tablet" or "the antibiotic" instead); give only the core takeaway and what the person must do next; use simple everyday words, plain digits-free phrasing where possible, and natural punctuation (full stops and commas) so the voice pauses naturally. No bullet points, no emojis, no symbols, no brackets. Write numbers as words (e.g. five lakh rupees, thirty December) so they are pronounced correctly.${lang==='mr'?' STRICT MARATHI RULES for speech_text: you are a native Marathi speaker from Maharashtra and a local health communicator; explain exactly as a kind family doctor or village health worker would say it face-to-face to an elder in Pune or rural Maharashtra. (1) Colloquial spoken Marathi (बोलीभाषा) only: no bookish, formal or government Marathi, no Hindi words (not "बहुत", "ज़रूर", "लेकिन", "इसलिए"). Use spoken forms like होतं, बरं वाटलं, करा, घ्या, जा. Use the respectful तुम्ही form. (2) Everyday vocabulary: ताप (not ज्वर), गोळी (not औषधोपचार), रक्त कमी / ॲनिमिया, तपासणी, जेवल्यानंतर, पाणी; say डॉक्टर, रिपोर्ट, फॉर्म, कार्ड, ऑफिस the way people actually say them. Never use medicine brand or chemical names; say "ताप कमी करणारी गोळी" or "जंतू मारणारी गोळी". (3) Short chunks for text-to-speech: one idea per sentence, about 6 to 12 words each, separated by commas and full stops so the voice pauses; never one long sentence. End with the clearest thing the person must do. Example of the right style: "तुमचे रक्त थोडे कमी आहे, याला ॲनिमिया म्हणतात. म्हणून थकवा वाटतो. पण घाबरू नका. हा रिपोर्ट डॉक्टरांना दाखवा, आणि ते सांगतील तेव्हाच गोळ्या घ्या."':''} If the content is unreadable or not a medical/government document, set "error" to a short friendly message in the same language and leave other fields empty.
+If several images are given, they are pages or parts of the same document (or closely related papers): read all of them and explain them together as one. Rules: Do NOT diagnose and do NOT change or recommend doses; only explain what the document says. For lab values, say whether each abnormal value is low/high versus the printed range and what it may mean in simple terms. For prescriptions, explain timing (e.g. 1-0-1 = morning-noon-night) and course length. For government documents, explain eligibility, documents needed and deadlines. If anything looks dangerous or urgent, set "urgent" to true. Everything you write will also be READ ALOUD by a voice to people who cannot read well, so write every field as short, complete, natural spoken sentences (about 6 to 14 words each) with commas and full stops where a speaker would pause; no brackets, emojis or symbols; write numbers and money in words (for example five lakh rupees, thirty December). For prescriptions, write ONE key_points item per medicine: say the medicine name as printed, what it is for in simple words, when to take it (morning, afternoon, night; before or after food) and for how many days. For lab reports, write one item per abnormal value saying what it means in simple words. For government papers, write one item each for the benefit, who is eligible, the documents needed and the deadline. If the content is unreadable or not a medical/government document, set "error" to a short friendly message in the same language and leave other fields empty. ${lang==='mr'?' STRICT MARATHI RULES for everything you write: you are a native Marathi speaker from Maharashtra and a local health communicator; explain exactly as a kind family doctor or village health worker would say it face-to-face to an elder in Pune or rural Maharashtra. (1) Colloquial spoken Marathi (बोलीभाषा) only: no bookish, formal or government Marathi, no Hindi words (not "बहुत", "ज़रूर", "लेकिन", "इसलिए"). Use spoken forms like होतं, बरं वाटलं, करा, घ्या, जा. Use the respectful तुम्ही form. (2) Everyday vocabulary: ताप (not ज्वर), गोळी (not औषधोपचार), रक्त कमी / ॲनिमिया, तपासणी, जेवल्यानंतर, पाणी; say डॉक्टर, रिपोर्ट, फॉर्म, कार्ड, ऑफिस the way people actually say them. Say each medicine name as printed, written in Devanagari (for example पॅरासिटामॉल), and add in simple words what it is for, for example "ताप कमी करणारी गोळी". (3) Short chunks for text-to-speech, in every field: one idea per sentence, about 6 to 12 words each, separated by commas and full stops so the voice pauses; never one long sentence. End with the clearest thing the person must do. Example of the right style: "तुमचे रक्त थोडे कमी आहे, याला ॲनिमिया म्हणतात. म्हणून थकवा वाटतो. पण घाबरू नका. हा रिपोर्ट डॉक्टरांना दाखवा, आणि ते सांगतील तेव्हाच गोळ्या घ्या."':''} If the content is unreadable or not a medical/government document, set "error" to a short friendly message in the same language and leave other fields empty.
 Keep every bullet and sentence short (under 20 words). Return ONLY valid JSON, no markdown, with this exact shape:
-{"error":"","urgent":false,"speech_text":"the spoken paragraph described above","summary":"exactly 2 short sentences: what is this document","key_points":["3-6 bullets: abnormal readings / medicine timings / eligibility"],"next_steps":["3-5 clear action items"],"questions":["2-3 smart questions to ask the doctor or local office"]}`}
+{"error":"","urgent":false,"summary":"exactly 2 short sentences: what is this document","key_points":["3-6 bullets: abnormal readings / medicine timings / eligibility"],"next_steps":["3-5 clear action items"],"questions":["2-3 smart questions to ask the doctor or local office"]}`}
 
 // Tried in order; the first one that works is remembered. Edit this list if Google retires a model.
 const MODELS=['gemini-3.6-flash','gemini-3.8-flash','gemini-3.5-flash-lite'];
@@ -367,44 +363,73 @@ const showTip=()=>$('#voiceTip').classList.remove('hide'),hideTip=()=>$('#voiceT
 $('#tipX').onclick=hideTip;
 function bestVoice(vs,p,exact){const c=vs.filter(v=>{const l=v.lang.replace('_','-').toLowerCase();return l===exact.toLowerCase()||l.startsWith(p)});c.sort((x,y)=>(/google|natural|neural|online/i.test(y.name)?1:0)-(/google|natural|neural|online/i.test(x.name)?1:0));return c[0]}
 
-async function browserSpeak(sp,id){
+/* ---------- The voice reads every card, in order, with natural pauses ---------- */
+const SAY={
+ mr:{key:'आता महत्त्वाचे मुद्दे ऐका.',steps:'आता पुढे काय करायचे ते ऐका.',q:'डॉक्टरांना किंवा ऑफिसमध्ये हे प्रश्न विचारा.',end:'ही माहिती फक्त समजण्यासाठी आहे. औषध घेण्यापूर्वी, डॉक्टरांना किंवा औषध विक्रेत्याला नक्की विचारा.',ord:['पहिले','दुसरे','तिसरे','चौथे','पाचवे','सहावे','सातवे','आठवे']},
+ hi:{key:'अब ज़रूरी बातें सुनिए।',steps:'अब आगे क्या करना है, यह सुनिए।',q:'डॉक्टर या दफ़्तर से ये सवाल पूछिए।',end:'यह जानकारी सिर्फ़ समझने के लिए है। दवा लेने से पहले, डॉक्टर या दवा विक्रेता से ज़रूर पूछिए।',ord:['पहला','दूसरा','तीसरा','चौथा','पाँचवाँ','छठा','सातवाँ','आठवाँ']},
+ en:{key:'Now, the important points.',steps:'Now, what to do next.',q:'And these are good questions to ask.',end:'This is only to help you understand. Before taking any medicine, please ask your doctor or pharmacist.',ord:['First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth']}
+};
+const clean=t=>String(t||'').replace(/[*_#•→✅📄🔎❓⚠]/g,' ').replace(/[—–]/g,', ').replace(/₹\s?/g,lang==='en'?'rupees ':'रुपये ').replace(/\s+/g,' ').trim();
+const dot=t=>/[.।?!]$/.test(t)?t:t+(lang==='en'?'.':'।');
+// 4 groups (one voice request each): summary, key points, next steps, questions + safety line. Each item has a pause (ms) before it.
+function buildScript(r){
+  const S=SAY[lang],items=(a,ord)=>(a||[]).map((x,i)=>({t:dot((ord?S.ord[i%8]+', ':'')+clean(x)),g:i?900:700})).filter(x=>x.t.length>2);
+  const head=[];if(r.u)head.push({t:dot(clean(T[lang].urg)),g:0});
+  return [
+    [...head,{t:dot(clean(r.s)),g:head.length?900:0}],
+    [{t:S.key,g:0},...items(r.k)],
+    [{t:S.steps,g:0},...items(r.n,true)],
+    [{t:S.q,g:0},...items(r.q),{t:S.end,g:1100}]
+  ].map(g=>g.filter(x=>x.t));
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+// Device voice: one sentence at a time, with pauses between sentences, items and cards
+function say(text,v,code){return new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang=code;if(v)u.voice=v;u.rate=0.92;u.pitch=1;pinned=[u];u.onend=()=>res(true);u.onerror=e=>res(e.error==='interrupted'||e.error==='canceled'?'stop':(e.error||'error'));speechSynthesis.speak(u)})}
+async function browserSpeak(groups,id){
   const vs=await voicesReady();if(id!==ttsSeq)return;
   let code=T[lang].v,v;
-  if(lang==='mr'){
-    v=marathiVoice(vs);
-    if(!v){showTip();stop();return} // no Marathi voice installed: never use Hindi, show the setup tip instead
-    code='mr-IN';
-  }else{
-    v=bestVoice(vs,code.split('-')[0],code);
-    if(!v&&lang!=='en'){showErr(NOVOICE);stop();return}
+  if(lang==='mr'){v=marathiVoice(vs);if(!v){showTip();stop();return}code='mr-IN'} // never Hindi for Marathi
+  else{v=bestVoice(vs,code.split('-')[0],code);if(!v&&lang!=='en'){showErr(NOVOICE);stop();return}}
+  speechSynthesis.cancel();await sleep(150);if(id!==ttsSeq)return;
+  $('#listen').textContent=T[lang].st;
+  for(let gi=0;gi<groups.length;gi++){
+    if(gi)await sleep(1300);
+    for(const item of groups[gi]){
+      await sleep(item.g);
+      for(const sent of (item.t.match(/[^.।?!]+[.।?!]*/g)||[item.t])){
+        if(id!==ttsSeq)return;
+        const r=await say(sent.trim(),v,code);
+        if(id!==ttsSeq||r==='stop')return;
+        if(r!==true){if(lang==='mr')showTip();else showErr(lang==='en'?'Voice error: '+r:NOVOICE);stop();return}
+        await sleep(350);
+      }
+    }
   }
-  const chunks=sp.match(/[^.।?!]+[.।?!]*/g)||[sp];
-  speechSynthesis.cancel();
-  setTimeout(()=>{ if(id!==ttsSeq)return;
-    pinned=chunks.map((c,i)=>{const u=new SpeechSynthesisUtterance(c.trim());u.lang=code;if(v)u.voice=v;u.rate=0.92;u.pitch=1;
-      u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'){if(lang==='mr')showTip();else showErr(lang==='en'?'Voice error: '+e.error:NOVOICE);stop()}};
-      if(i===chunks.length-1)u.onend=()=>{if(id===ttsSeq){speaking=false;$('#listen').textContent=T[lang].ls}};
-      return u}); // kept in `pinned` so the browser doesn't garbage-collect them mid-speech
-    pinned.forEach(u=>speechSynthesis.speak(u));
-    $('#listen').textContent=T[lang].st;
-  },150);
+  if(id===ttsSeq){speaking=false;pinned=[];$('#listen').textContent=T[lang].ls}
 }
 
+// Natural Gemini voice: one request per card, the next card is prepared while the current one plays
+function playUrl(url){return new Promise(res=>{const a=new Audio(url);audioEl=a;a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false))})}
+async function speakAll(groups,id){
+  const texts=groups.map(g=>g.map(x=>x.t).join('\n\n')),jobs=[],get=i=>jobs[i]||(jobs[i]=geminiVoice(texts[i]));
+  const device=rest=>{if(!('speechSynthesis' in window)){showErr('Your browser cannot read aloud.');stop();return}return browserSpeak(rest,id)};
+  for(let i=0;i<groups.length;i++){
+    const url=await get(i);if(id!==ttsSeq)return;
+    if(!url)return device(groups.slice(i)); // natural voice unavailable → device voice for the rest
+    if(i+1<groups.length)get(i+1);
+    if(i)await sleep(1200);if(id!==ttsSeq)return;
+    $('#listen').textContent=T[lang].st;
+    const ok=await playUrl(url);if(id!==ttsSeq)return;
+    if(!ok)return device(groups.slice(i+1));
+  }
+  if(id===ttsSeq){speaking=false;audioEl=null;$('#listen').textContent=T[lang].ls}
+}
 $('#listen').onclick=async()=>{
   if(speaking){stop();return}
   if(!cur)return;showErr('');hideTip();
-  let sp=(cur.sp||'').replace(/[*_#•→✅📄🔎❓⚠₹]/g,' ').replace(/\s+/g,' ').trim();
-  if(!sp)sp=((cur.s||'')+' '+((cur.n||[])[0]||'')).trim();
-  const id=++ttsSeq;speaking=true;$('#listen').textContent='⏳ …';
-  const url=await geminiVoice(sp);
-  if(id!==ttsSeq)return;
-  if(url){
-    audioEl=new Audio(url);
-    audioEl.onended=()=>{if(id===ttsSeq){speaking=false;audioEl=null;$('#listen').textContent=T[lang].ls}};
-    try{await audioEl.play();$('#listen').textContent=T[lang].st;return}catch(e){audioEl=null}
-  }
-  if(!('speechSynthesis' in window)){showErr('Your browser cannot read aloud.');stop();return}
-  browserSpeak(sp,id);
+  const groups=buildScript(cur),id=++ttsSeq;speaking=true;$('#listen').textContent='⏳ …';
+  await speakAll(groups,id);
 };
 if(/[?&]dev=1/.test(location.search))$('#setBtn').classList.remove('hide'); // you can open yoursite.com/?dev=1 to paste a personal test key
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('/sw.js').catch(()=>{});
