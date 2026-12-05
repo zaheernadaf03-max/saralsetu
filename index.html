@@ -70,6 +70,12 @@ textarea{width:100%;min-height:190px;padding:14px;font:inherit;font-size:18px;bo
 .tip{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(240,169,29,.14);border:1px solid rgba(240,169,29,.5);font-size:15.5px;line-height:1.45}
 .tip span{flex:1}.tip small{color:var(--muted);font-size:14px}
 .tip button{flex:none;width:36px;height:36px;border:0;background:transparent;font-size:18px;border-radius:50%}
+#topTabs{margin:16px 0 0}
+.sq{margin:20px 0 8px;font-weight:800;font-size:20px;line-height:1.35}
+.opts{display:grid;gap:8px}.opts.two{grid-template-columns:1fr 1fr}
+.opts button{min-height:56px;border:2px solid var(--line);background:var(--card);border-radius:16px;font-weight:700;font-size:19px;box-shadow:var(--shadow);padding:8px 14px;text-align:left}
+.opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.priv{margin:14px 0 0;color:var(--muted);font-size:15.5px}
 .urgent{background:var(--red);color:#fff;padding:14px 16px;border-radius:16px;font-weight:800;margin-bottom:12px}
 section.c{background:var(--card);border-radius:22px;border:1px solid var(--line);border-left:10px solid var(--c);padding:6px 20px 16px;margin-bottom:16px;box-shadow:var(--shadow);animation:up .45s both}
 section.c:nth-child(2){animation-delay:.07s}section.c:nth-child(3){animation-delay:.14s}section.c:nth-child(4){animation-delay:.21s}section.c:nth-child(5){animation-delay:.28s}
@@ -102,6 +108,10 @@ a{color:var(--teal);font-weight:700}
     <ul class="tags"><li>🔒 खाजगी</li><li>🆓 मोफत</li><li>🔊 आवाजासह</li></ul>
   </section>
 
+  <div class="tabs" id="topTabs" role="group" aria-label="Mode">
+    <button id="mDoc" aria-pressed="true">📄 कागद / Document</button>
+    <button id="mSch" aria-pressed="false">🏛 योजना / Schemes</button>
+  </div>
   <p class="step"><b>१</b> भाषा निवडा</p>
   <div class="seg" role="group" aria-label="भाषा / Language">
     <button data-l="mr" aria-pressed="true">मराठी</button>
@@ -109,6 +119,7 @@ a{color:var(--teal);font-weight:700}
     <button data-l="en" aria-pressed="false">English</button>
   </div>
 
+  <div id="explainBox">
   <p class="step"><b>२</b> कागद द्या</p>
   <div class="tabs" role="group">
     <button id="tPhoto" aria-pressed="true">📷 फोटो</button>
@@ -138,11 +149,14 @@ a{color:var(--teal);font-weight:700}
 
   <p class="step"><b>३</b> समजून घ्या</p>
   <button class="btn main" id="go">समजावून सांगा / Explain</button>
+  </div>
+  <div id="schemeBox" class="hide"></div>
   <div id="err" class="hide" role="alert"></div>
   <div id="spin" class="spin hide" role="status"><i></i><br>वाचत आहे… थोडा वेळ थांबा</div>
   <div id="out" class="hide" aria-live="polite">
     <div class="bar">
       <button class="btn" id="listen">🔊 ऐका / Listen</button>
+      <button class="btn" id="schBtn">🏛</button>
       <button class="btn" id="again">↺ नवीन कागद</button>
     </div>
     <div id="voiceTip" class="tip hide" role="status"><span>🔈 मराठी आवाज ऐकण्यासाठी फोनच्या <b>Settings → Language → Text-to-speech</b> मध्ये <b>“Marathi (India)”</b> सुरू करा. <br><small>To hear Marathi, enable “Marathi (India)” in your phone’s Text-to-Speech settings.</small></span><button id="tipX" aria-label="Close">✕</button></div>
@@ -186,15 +200,15 @@ hi:{s:"यह तालुका स्वास्थ्य कार्या�
 en:{s:"This is a notice from the Taluka Health Office. Eligible families can get health insurance cover of up to Rs 5 lakh a year.",k:["Cover: up to ₹5,00,000 per year for listed hospital treatments.","Documents needed: Aadhaar card, ration card, income certificate.","Deadline: 30 December. Incomplete forms will be rejected."],n:["Photocopy all three documents.","Submit the form at the Taluka office before 30 December.","Keep the receipt you are given."],q:["Is our family eligible?","Which hospitals are on the list?","Is there any fee for applying?"],u:false}}};
 
 const dm=(id,l)=>DEMO[id][l];
-let imgs=[],cur=null,lang='mr',mode='photo',demoId=null,speaking=false,last=null;
+let sch={},imgs=[],cur=null,lang='mr',mode='photo',demoId=null,speaking=false,last=null;
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$('#go').textContent=l==='en'?'Explain':T[l].go+' / Explain';drawThumbs();stop()}
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$('#go').textContent=l==='en'?'Explain':T[l].go+' / Explain';drawThumbs();drawSchemeUI();stop()}
 function setMode(m){mode=m;$('#tPhoto').setAttribute('aria-pressed',m==='photo');$('#tText').setAttribute('aria-pressed',m==='text');$('#pPhoto').classList.toggle('hide',m!=='photo');$('#pText').classList.toggle('hide',m!=='text')}
 function showErr(m){const e=$('#err');e.textContent=m;e.classList.toggle('hide',!m)}
 
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(last&&last.demo){render(dm(last.demo,lang))}else if(last&&last.l!==lang&&last.ctx){run(true)}});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(last&&last.demo){render(dm(last.demo,lang))}else if(last&&last.scheme){render(schemeResult())}else if(last&&last.l!==lang&&last.ctx){run(true)}});
 $('#tPhoto').onclick=()=>setMode('photo');$('#tText').onclick=()=>setMode('text');
 $('#txt').oninput=()=>{demoId=null};
 $('#setBtn').onclick=()=>{$('#key').value=store.get('ss_key')||'';$('#dlg').showModal()};
@@ -306,7 +320,7 @@ async function run(re){
 
 function render(r){
   if(!r){if(last&&last.ctx)run(true);return}
-  cur=r;const t=T[lang].t,ul=a=>'<ul>'+(a||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  cur=r;$('#schBtn').classList.toggle('hide',!!(last&&last.scheme));$('#schBtn').textContent=SCH[lang].btn;const t=T[lang].t,ul=a=>'<ul>'+(a||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   const chk='<ul class="chk">'+(r.n||[]).map(x=>'<li><label><input type="checkbox"><span>'+esc(x)+'</span></label></li>').join('')+'</ul>';
   $('#cards').innerHTML=(r.u?'<div class="urgent">'+T[lang].urg+'</div>':'')+
    '<section class="c" style="--c:#1B2559"><h3>📄 '+t[0]+'</h3><p>'+esc(r.s)+'</p></section>'+
@@ -369,7 +383,8 @@ const SAY={
  hi:{key:'अब ज़रूरी बातें सुनिए।',steps:'अब आगे क्या करना है, यह सुनिए।',q:'डॉक्टर या दफ़्तर से ये सवाल पूछिए।',end:'यह जानकारी सिर्फ़ समझने के लिए है। दवा लेने से पहले, डॉक्टर या दवा विक्रेता से ज़रूर पूछिए।',ord:['पहला','दूसरा','तीसरा','चौथा','पाँचवाँ','छठा','सातवाँ','आठवाँ']},
  en:{key:'Now, the important points.',steps:'Now, what to do next.',q:'And these are good questions to ask.',end:'This is only to help you understand. Before taking any medicine, please ask your doctor or pharmacist.',ord:['First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth']}
 };
-const clean=t=>String(t||'').replace(/[*_#•→✅📄🔎❓⚠]/g,' ').replace(/[—–]/g,', ').replace(/₹\s?/g,lang==='en'?'rupees ':'रुपये ').replace(/\s+/g,' ').trim();
+const spell=m=>m.replace(/\D/g,'').split('').join(' ');
+const clean=t=>String(t||'').replace(/1800[-\s]?\d{3}[-\s]?\d{3,4}|155388|14555/g,spell).replace(/[*_#•→✅📄🔎❓⚠]/g,' ').replace(/[—–]/g,', ').replace(/₹\s?/g,lang==='en'?'rupees ':'रुपये ').replace(/\s+/g,' ').trim();
 const dot=t=>/[.।?!]$/.test(t)?t:t+(lang==='en'?'.':'।');
 // 4 groups (one voice request each): summary, key points, next steps, questions + safety line. Each item has a pause (ms) before it.
 function buildScript(r){
@@ -430,6 +445,136 @@ $('#listen').onclick=async()=>{
   if(!cur)return;showErr('');hideTip();
   const groups=buildScript(cur),id=++ttsSeq;speaking=true;$('#listen').textContent='⏳ …';
   await speakAll(groups,id);
+};
+/* ---------- Government scheme finder ----------
+   1) Gemini reads the report and returns only a small "profile" (condition tags, age, sex).
+   2) A fixed, checked catalogue below is matched against that profile: the app asks ONLY the questions that are still missing.
+   3) Results are shown as cards and can be read aloud.
+   Catalogue facts were checked on 29 Nov 2026 (jeevandayee.gov.in, PIB / Ministry of Health, news reports of the CM Medical Assistance Cell).
+   Rules, amounts and income limits change and sources disagree on some numbers, so the texts say "may" and tell people to confirm.
+   To add a scheme: add its texts to SCH and one entry in schemeResult(). */
+const TAGS=['cancer','kidney','heart','liver','tb','pregnancy','accident','surgery','other_serious','chronic'];
+const SERIOUS=['cancer','kidney','heart','liver','accident','surgery','other_serious'];
+const TAGN={
+ mr:{cancer:'कर्करोग',kidney:'किडनीचा आजार',heart:'हृदयाचा आजार',liver:'यकृताचा आजार',tb:'क्षयरोग (टीबी)',pregnancy:'गर्भावस्था',accident:'अपघात',surgery:'शस्त्रक्रिया',other_serious:'गंभीर आजार',chronic:'दीर्घकाळाचा आजार'},
+ hi:{cancer:'कैंसर',kidney:'किडनी की बीमारी',heart:'दिल की बीमारी',liver:'लिवर की बीमारी',tb:'क्षय रोग (टीबी)',pregnancy:'गर्भावस्था',accident:'दुर्घटना',surgery:'ऑपरेशन',other_serious:'गंभीर बीमारी',chronic:'लंबे समय की बीमारी'},
+ en:{cancer:'cancer',kidney:'kidney disease',heart:'heart disease',liver:'liver disease',tb:'tuberculosis (TB)',pregnancy:'pregnancy',accident:'an accident',surgery:'surgery',other_serious:'a serious illness',chronic:'a long-term illness'}};
+const DEMOPROF={lab:{tags:[],age:34,sex:'F'},rx:{tags:[],age:45,sex:'M'},gov:{tags:[],age:null,sex:null}};
+const PROFILE_PROMPT='You read a medical document (photos and/or text). Return ONLY JSON like {"tags":[],"age":null,"sex":null}. "tags" may contain only these words: cancer, kidney, heart, liver, tb, pregnancy, accident, surgery, other_serious, chronic. Add a tag only if the document clearly shows or strongly suggests it (a diagnosis, admission, treatment advised). Use "surgery" only if an operation or procedure is advised or done, "chronic" for long-term illness such as diabetes, blood pressure, asthma or thyroid, "other_serious" for any other serious illness. "age" is the patient age in years if written, else null. "sex" is "F" or "M" if written, else null. Never guess. If the document is unreadable, return {"tags":[],"age":null,"sex":null}.';
+const SCH={
+mr:{btn:'🏛 योजना शोधा',title:'तुमच्या कुटुंबाला कोणत्या आरोग्य योजना मिळू शकतात?',rep:'तुमच्या रिपोर्टवरून आम्हाला हे समजले: ',none:'कोणताही मोठा आजार स्पष्ट दिसला नाही',more:'आता योग्य योजना शोधण्यासाठी फक्त काही प्रश्न.',
+ q:{age70:'रुग्णाचे वय 70 किंवा त्याहून जास्त आहे का?',preg:'घरात कोणी गरोदर आहे किंवा नुकतेच बाळ झाले आहे का?',tb:'कोणाला क्षयरोग (टीबी) आहे का?',serious:'आजार गंभीर आहे का (कर्करोग, किडनी, हृदय, यकृत, मोठा अपघात किंवा मोठी शस्त्रक्रिया)?',card:'तुमचे रेशन कार्ड कोणते आहे?',income:'कुटुंबाचे वार्षिक उत्पन्न किती आहे?',tbn:'टीबीची नोंद निक्षय पोर्टलवर झाली आहे का?'},
+ yn:['हो','नाही'],u:'माहीत नाही',cards:['पिवळे / अंत्योदय / अन्नपूर्णा','केशरी','पांढरे','रेशन कार्ड नाही','माहीत नाही'],inc:['1 लाखापेक्षा कमी','1 ते 2.5 लाख','2.5 लाखापेक्षा जास्त','माहीत नाही'],go:'योजना शोधा',need:'कृपया सर्व प्रश्नांची उत्तरे द्या.',priv:'🔒 तुमची उत्तरे कुठेही साठवली किंवा पाठवली जात नाहीत.',privR:'🔒 रिपोर्ट फक्त योजना शोधण्यासाठी Google Gemini कडे पाठवला जातो. आम्ही तो साठवत नाही.',
+ sum:'तुमच्या उत्तरांवरून, या योजना तुमच्या कुटुंबाला मिळू शकतात. पात्र आहात की नाही हे सरकारी कार्यालय किंवा रुग्णालयातील आरोग्यमित्र ठरवतात, आणि नियम बदलू शकतात. माहिती 29 नोव्हेंबर 2026 रोजी तपासली आहे.',
+ mj:'महात्मा ज्योतिराव फुले जन आरोग्य योजना: रुग्णालयात दाखल होऊन उपचार किंवा शस्त्रक्रिया लागल्यास कॅशलेस उपचार, वर्षाला कुटुंबासाठी पाच लाख रुपयांपर्यंत.',
+ mjA:'पिवळे किंवा केशरी रेशन कार्ड असलेल्या कुटुंबांना ही योजना सहसा लागू होते.',mjB:'पांढरे रेशन कार्ड असेल, किंवा रेशन कार्ड नसल्यास महाराष्ट्राचा रहिवासी दाखला असेल, तरीही ही योजना लागू होऊ शकते.',mjC:'तुमचे रेशन कार्ड बघून आरोग्यमित्र सांगतील की तुम्हाला ही योजना मिळेल का.',
+ pm:'आयुष्मान भारत योजना: कुटुंबाला वर्षाला पाच लाख रुपयांपर्यंत रुग्णालयातील उपचार. हे यादीतील कुटुंबांना मिळते, म्हणून आरोग्यमित्राकडे तपासा.',
+ vv:'आयुष्मान वय वंदना कार्ड: 70 वर्षे किंवा त्याहून जास्त वयाच्या कोणालाही, उत्पन्न कितीही असो, वर्षाला पाच लाख रुपयांपर्यंत मोफत आरोग्य कवच.',
+ pj:'मातृ वंदना योजना आणि जननी सुरक्षा योजना: पहिल्या बाळासाठी पाच हजार रुपये, हप्त्यांमध्ये. सरकारी रुग्णालयात प्रसूती झाली तर जननी सुरक्षेचे रोख पैसेही मिळतात.',
+ cm:'मुख्यमंत्री वैद्यकीय सहाय्य निधी: गंभीर आजारांच्या उपचारासाठी, कमी उत्पन्नाच्या रुग्णांना आर्थिक मदत. अर्ज रुग्णालयामार्फत केला जातो.',cmL:'तुमचे उत्पन्न कमी असल्याने ही मदत मिळू शकते. आधी महात्मा फुले योजनेत उपचार बसतो का ते विचारा.',cmM:'या मदतीला उत्पन्नाची मर्यादा असते. ती मर्यादा आणि तुम्ही बसता का, ते कार्यालयात विचारा.',
+ np:'निक्षय पोषण योजना: क्षयरोग उपचार चालू असेपर्यंत दर महिन्याला 1000 रुपये बँक खात्यात, पोषण आहारासाठी.',npY:'तुमच्या टीबीची नोंद झाली आहे, म्हणून हे पैसे मिळायला हवेत. बँक खाते आधारशी जोडलेले असावे.',npN:'आधी डॉक्टरांना सांगा की टीबीची नोंद निक्षय पोर्टलवर करा. नोंद झाल्यावरच पैसे मिळतात.',
+ docs:'आधार कार्ड आणि रेशन कार्ड सोबत घ्या. रेशन कार्ड नसेल तर महाराष्ट्राचा रहिवासी दाखला घ्या. रिपोर्ट आणि उपचाराचा अंदाजित खर्च सोबत ठेवा.',where:'जवळच्या सरकारी किंवा योजनेतील रुग्णालयात जाऊन आरोग्यमित्राला भेटा. तो हेल्थ कार्ड काढायला मदत करतो.',
+ vvStep:'वय वंदना कार्डसाठी आधार घेऊन आयुष्मान ॲपवर किंवा रुग्णालयात नोंदणी करा. किंवा 1800-110-770 वर मिस्ड कॉल द्या.',pjStep:'गरोदर महिलेचे मातृ-बाल संरक्षण कार्ड, आधार आणि बँक खात्याची माहिती घेऊन, अंगणवाडी किंवा आरोग्य केंद्रात, किंवा आशा ताईंना भेटा.',
+ cmStep:'मुख्यमंत्री सहाय्य निधीसाठी रुग्णालयाच्या मदत कक्षात विचारा, किंवा 1800-123-2211 वर फोन करा.',npStep:'टीबीच्या पैशांसाठी आधारशी जोडलेले बँक खाते आरोग्य केंद्रात द्या.',
+ help:'मदतीसाठी फोन करा: महाराष्ट्र योजना 155388 किंवा 1800-233-2200, आयुष्मान भारत 14555.',
+ qa:['आमचे कुटुंब कोणत्या योजनेत बसते?','आमच्यासाठी कार्ड किती दिवसांत तयार होईल?','कोणत्या रुग्णालयात आणि कोणत्या उपचारांसाठी ही योजना चालते?','कोणतेही पैसे द्यावे लागतील का?']},
+hi:{btn:'🏛 योजनाएँ खोजें',title:'आपके परिवार को कौन-सी स्वास्थ्य योजनाएँ मिल सकती हैं?',rep:'आपकी रिपोर्ट से हमें यह समझ आया: ',none:'कोई बड़ी बीमारी साफ़ नहीं दिखी',more:'अब सही योजनाएँ खोजने के लिए बस कुछ सवाल।',
+ q:{age70:'क्या मरीज़ की उम्र 70 साल या उससे ज़्यादा है?',preg:'क्या घर में कोई गर्भवती है या हाल ही में बच्चा हुआ है?',tb:'क्या किसी को क्षय रोग (टीबी) है?',serious:'क्या बीमारी गंभीर है (कैंसर, किडनी, दिल, लिवर, बड़ी दुर्घटना या बड़ा ऑपरेशन)?',card:'आपका राशन कार्ड कौन-सा है?',income:'परिवार की सालाना आमदनी कितनी है?',tbn:'क्या टीबी की नोंद निक्षय पोर्टल पर हुई है?'},
+ yn:['हाँ','नहीं'],u:'पता नहीं',cards:['पीला / अंत्योदय / अन्नपूर्णा','केसरी (ऑरेंज)','सफ़ेद','राशन कार्ड नहीं','पता नहीं'],inc:['1 लाख से कम','1 से 2.5 लाख','2.5 लाख से ज़्यादा','पता नहीं'],go:'योजनाएँ खोजें',need:'कृपया सभी सवालों के जवाब दीजिए।',priv:'🔒 आपके जवाब कहीं सेव या भेजे नहीं जाते।',privR:'🔒 रिपोर्ट सिर्फ़ योजना खोजने के लिए Google Gemini को भेजी जाती है। हम उसे सेव नहीं करते।',
+ sum:'आपके जवाबों से, ये योजनाएँ आपके परिवार को मिल सकती हैं। पात्र हैं या नहीं, यह सरकारी दफ़्तर या अस्पताल का आरोग्यमित्र तय करता है, और नियम बदल सकते हैं। जानकारी 29 नवंबर 2026 को जाँची गई है।',
+ mj:'महात्मा ज्योतिराव फुले जन आरोग्य योजना: अस्पताल में भर्ती होकर इलाज या ऑपरेशन हो तो कैशलेस इलाज, परिवार के लिए साल में पाँच लाख रुपये तक।',
+ mjA:'पीला या केसरी राशन कार्ड वाले परिवारों पर यह योजना आमतौर पर लागू होती है।',mjB:'सफ़ेद राशन कार्ड हो, या राशन कार्ड न होने पर महाराष्ट्र का निवास प्रमाण पत्र हो, तब भी यह योजना लागू हो सकती है।',mjC:'आपका राशन कार्ड देखकर आरोग्यमित्र बताएगा कि आपको यह योजना मिलेगी या नहीं।',
+ pm:'आयुष्मान भारत योजना: परिवार को साल में पाँच लाख रुपये तक अस्पताल का इलाज। यह सूची में शामिल परिवारों को मिलता है, इसलिए आरोग्यमित्र से जाँच करवाइए।',
+ vv:'आयुष्मान वय वंदना कार्ड: 70 साल या उससे ज़्यादा उम्र के किसी भी व्यक्ति को, आमदनी चाहे जितनी हो, साल में पाँच लाख रुपये तक का मुफ़्त स्वास्थ्य कवर।',
+ pj:'मातृ वंदना योजना और जननी सुरक्षा योजना: पहले बच्चे के लिए पाँच हज़ार रुपये, किस्तों में। सरकारी अस्पताल में प्रसव हो तो जननी सुरक्षा के नकद पैसे भी मिलते हैं।',
+ cm:'मुख्यमंत्री चिकित्सा सहायता निधि: गंभीर बीमारियों के इलाज के लिए, कम आमदनी वाले मरीज़ों को आर्थिक मदद। आवेदन अस्पताल के ज़रिए होता है।',cmL:'आपकी आमदनी कम है, इसलिए यह मदद मिल सकती है। पहले पूछिए कि इलाज महात्मा फुले योजना में आता है या नहीं।',cmM:'इस मदद में आमदनी की सीमा होती है। वह सीमा और आप आते हैं या नहीं, दफ़्तर में पूछिए।',
+ np:'निक्षय पोषण योजना: टीबी का इलाज चलने तक हर महीने 1000 रुपये बैंक खाते में, पोषण के लिए।',npY:'आपके टीबी की नोंद हो चुकी है, इसलिए ये पैसे मिलने चाहिए। बैंक खाता आधार से जुड़ा होना चाहिए।',npN:'पहले डॉक्टर से कहिए कि टीबी की नोंद निक्षय पोर्टल पर करें। नोंद के बाद ही पैसे मिलते हैं।',
+ docs:'आधार कार्ड और राशन कार्ड साथ रखिए। राशन कार्ड न हो तो महाराष्ट्र का निवास प्रमाण पत्र रखिए। रिपोर्ट और इलाज का अनुमानित खर्च भी साथ रखिए।',where:'पास के सरकारी या योजना वाले अस्पताल में जाकर आरोग्यमित्र से मिलिए। वह हेल्थ कार्ड बनवाने में मदद करता है।',
+ vvStep:'वय वंदना कार्ड के लिए आधार लेकर आयुष्मान ऐप पर या अस्पताल में रजिस्ट्रेशन कीजिए। या 1800-110-770 पर मिस्ड कॉल दीजिए।',pjStep:'गर्भवती महिला का मातृ-शिशु सुरक्षा कार्ड, आधार और बैंक खाते की जानकारी लेकर, आंगनवाड़ी या स्वास्थ्य केंद्र में, या आशा दीदी से मिलिए।',
+ cmStep:'मुख्यमंत्री सहायता निधि के लिए अस्पताल के सहायता कक्ष में पूछिए, या 1800-123-2211 पर फ़ोन कीजिए।',npStep:'टीबी के पैसों के लिए आधार से जुड़ा बैंक खाता स्वास्थ्य केंद्र में दीजिए।',
+ help:'मदद के लिए फ़ोन कीजिए: महाराष्ट्र योजना 155388 या 1800-233-2200, आयुष्मान भारत 14555।',
+ qa:['हमारा परिवार किस योजना में आता है?','हमारा कार्ड कितने दिनों में बनेगा?','किन अस्पतालों में और किन इलाज के लिए यह योजना चलती है?','क्या कोई पैसा देना होगा?']},
+en:{btn:'🏛 Find schemes',title:'Which health schemes may your family get?',rep:'From your report we understood: ',none:'no major illness was clearly seen',more:'Now just a few questions to find the right schemes.',
+ q:{age70:'Is the patient aged 70 or above?',preg:'Is a woman in the family pregnant, or has she just had a baby?',tb:'Does anyone have tuberculosis (TB)?',serious:'Is the illness serious (cancer, kidney, heart, liver, a major accident or major surgery)?',card:'Which ration card do you have?',income:'What is the yearly income of the family?',tbn:'Has the TB case been registered on the Ni-kshay portal?'},
+ yn:['Yes','No'],u:'Not sure',cards:['Yellow / Antyodaya / Annapurna','Orange','White','No ration card','Not sure'],inc:['Under 1 lakh','1 to 2.5 lakh','Over 2.5 lakh','Not sure'],go:'Find schemes',need:'Please answer all the questions.',priv:'🔒 Your answers are not stored or sent anywhere.',privR:'🔒 The report is sent to Google Gemini only to find schemes. We do not store it.',
+ sum:'Based on your answers, your family may be able to get these schemes. The government office or the hospital Arogyamitra decides if you qualify, and rules can change. This information was checked on 29 November 2026.',
+ mj:'Mahatma Jyotirao Phule Jan Arogya Yojana: cashless treatment if you are admitted to hospital or need surgery, up to five lakh rupees a year for the family.',
+ mjA:'Families with a yellow or orange ration card usually qualify.',mjB:'With a white ration card, or a Maharashtra domicile certificate if you have no ration card, you may still qualify.',mjC:'The Arogyamitra will check your ration card and tell you if you qualify.',
+ pm:'Ayushman Bharat: hospital treatment up to five lakh rupees a year for the family. It is given to families on the official list, so please ask the Arogyamitra to check.',
+ vv:'Ayushman Vay Vandana card: for anyone aged 70 or above, whatever the income, free health cover up to five lakh rupees a year.',
+ pj:'Matru Vandana Yojana and Janani Suraksha Yojana: five thousand rupees for the first baby, in instalments. If the delivery is in a government hospital, the Janani Suraksha cash benefit is given as well.',
+ cm:'Chief Minister Medical Assistance Fund: financial help for treating serious illnesses, for patients with low income. The hospital sends the application.',cmL:'Your income is low, so you may get this help. First ask whether the treatment is covered by the Mahatma Phule scheme.',cmM:'This help has an income limit. Ask the office what the limit is and whether you qualify.',
+ np:'Ni-kshay Poshan Yojana: while TB treatment goes on, one thousand rupees every month goes to your bank account for nutrition.',npY:'Your TB case is registered, so you should receive this money. The bank account must be linked to Aadhaar.',npN:'First ask the doctor to register the TB case on the Ni-kshay portal. The money is paid only after registration.',
+ docs:'Take your Aadhaar card and ration card. If you have no ration card, take your Maharashtra domicile certificate. Keep the report and the estimated treatment cost with you.',where:'Go to a nearby government or scheme hospital and meet the Arogyamitra. They help you get the health card.',
+ vvStep:'For the Vay Vandana card, register with your Aadhaar on the Ayushman app or at the hospital. Or give a missed call to 1800-110-770.',pjStep:'For the maternity benefit, take the mother and child protection card, Aadhaar and bank account details to the Anganwadi or health centre, or meet your ASHA worker.',
+ cmStep:'For the Chief Minister fund, ask at the hospital help desk, or call 1800-123-2211.',npStep:'For the TB money, give an Aadhaar-linked bank account at the health centre.',
+ help:'For help, call: Maharashtra scheme 155388 or 1800-233-2200, Ayushman Bharat 14555.',
+ qa:['Which scheme does our family qualify for?','How many days will our card take?','Which hospitals and which treatments does the scheme cover?','Will we have to pay anything?']}
+};
+let prof=null;
+const needsFor=p=>{if(!p)return['serious','age70','preg','tb','card','income'];const n=[];if(p.age==null)n.push('age70');if(p.tags.includes('tb'))n.push('tbn');n.push('card');if(p.tags.some(t=>SERIOUS.includes(t)))n.push('income');return n};
+function drawSchemeUI(){
+  const S=SCH[lang],ids=needsFor(prof),yn=['y','n'],opt=(q,vals)=>vals.map(([v,t])=>'<button data-q="'+q+'" data-v="'+v+'" aria-pressed="'+(sch[q]===v)+'">'+t+'</button>').join('');
+  const row=id=>{
+    let o,two=false;
+    if(id==='card')o=opt(id,[['y',S.cards[0]],['o',S.cards[1]],['w',S.cards[2]],['n',S.cards[3]],['u',S.cards[4]]]);
+    else if(id==='income')o=opt(id,[['l',S.inc[0]],['m',S.inc[1]],['h',S.inc[2]],['u',S.inc[3]]]);
+    else{two=true;o=opt(id,[['y',S.yn[0]],['n',S.yn[1]]].concat(id==='tbn'?[['u',S.u]]:[]));}
+    return '<p class="sq">'+S.q[id]+'</p><div class="opts'+(two&&id!=='tbn'?' two':'')+'">'+o+'</div>';
+  };
+  const head=prof?('<h2 style="font-size:24px;margin:22px 0 6px">'+S.rep+(prof.tags.length?prof.tags.map(t=>TAGN[lang][t]).join(', '):S.none)+'.</h2><p class="lead">'+S.more+'</p>'):('<h2 style="font-size:26px;margin:22px 0 4px">'+S.title+'</h2>');
+  $('#schemeBox').innerHTML=head+ids.map(row).join('')+'<div style="margin-top:22px"><button class="btn main" id="sGo">'+S.go+'</button></div><p class="priv">'+(prof&&prof.fromReport?S.privR:S.priv)+'</p>';
+}
+function schemeResult(){
+  const S=SCH[lang],tags=new Set(prof?prof.tags:[]);
+  if(sch.serious==='y')tags.add('other_serious');if(sch.preg==='y')tags.add('pregnancy');if(sch.tb==='y')tags.add('tb');
+  const age70=prof&&prof.age!=null?(prof.age>=70?'y':'n'):sch.age70,serious=SERIOUS.some(t=>tags.has(t)),card=sch.card;
+  const k=[],n=[S.docs,S.where];
+  k.push(S.mj+' '+((card==='y'||card==='o')?S.mjA:(card==='w'||card==='n')?S.mjB:S.mjC));k.push(S.pm);
+  if(serious&&sch.income!=='h'){k.push(S.cm+' '+(sch.income==='l'?S.cmL:S.cmM));n.push(S.cmStep)}
+  if(age70==='y'){k.push(S.vv);n.push(S.vvStep)}
+  if(tags.has('pregnancy')){k.push(S.pj);n.push(S.pjStep)}
+  if(tags.has('tb')){k.push(S.np+' '+(sch.tbn==='y'?S.npY:S.npN));n.push(S.npStep)}
+  n.push(S.help);
+  const names=[...tags].filter(t=>TAGN[lang][t]).map(t=>TAGN[lang][t]).join(', ');
+  return {s:(prof&&names?S.rep+names+'. ':'')+S.sum,k,n,q:S.qa,u:false};
+}
+function showSchemes(){
+  const ids=needsFor(prof);
+  if(!ids.every(id=>sch[id])){showErr(SCH[lang].need);return}
+  showErr('');stop();hideTip();last={scheme:true,l:lang};render(schemeResult());
+}
+$('#schemeBox').onclick=e=>{
+  const b=e.target.closest('button[data-q]');
+  if(b){sch[b.dataset.q]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));showErr('');return}
+  if(e.target.closest('#sGo'))showSchemes();
+};
+function setTop(m){
+  $('#mDoc').setAttribute('aria-pressed',m==='doc');$('#mSch').setAttribute('aria-pressed',m==='sch');
+  $('#explainBox').classList.toggle('hide',m!=='doc');$('#schemeBox').classList.toggle('hide',m!=='sch');
+  stop();showErr('');$('#out').classList.add('hide');last=null;
+}
+$('#mDoc').onclick=()=>setTop('doc');
+$('#mSch').onclick=()=>{prof=null;sch={};drawSchemeUI();setTop('sch')};
+// Ask Gemini only for a small profile of the report (condition tags, age, sex): quick and cheap
+async function getProfile(){
+  const pics=await fitPhotos(),txt=$('#txt').value.trim(),parts=[{text:PROFILE_PROMPT}];
+  pics.forEach(b=>parts.push({inline_data:{mime_type:'image/jpeg',data:b}}));if(txt)parts.push({text:'Document text:\n'+txt});
+  const body={contents:[{role:'user',parts}],generationConfig:{temperature:0,responseMimeType:'application/json'}};
+  for(const m of [store.get('ss_model'),...MODELS].filter((m,i,a)=>m&&a.indexOf(m)===i)){
+    const res=await gem(m,body);if(!res)return null;if(!res.ok)continue;
+    try{const j=await res.json(),t=(((j.candidates||[])[0]||{}).content||{parts:[]}).parts.map(p=>p.text||'').join('');return JSON.parse(t.replace(/```json|```/g,'').trim())}catch(e){}
+  }
+  return null;
+}
+$('#schBtn').onclick=async()=>{
+  const btn=$('#schBtn');stop();showErr('');
+  let p=null,fromReport=true;
+  if(last&&last.demo)p=DEMOPROF[last.demo];
+  else{btn.disabled=true;btn.textContent='⏳ …';try{p=await getProfile()}catch(e){p=null}btn.disabled=false;btn.textContent=SCH[lang].btn}
+  if(!p){prof=null;fromReport=false}
+  else prof={tags:(Array.isArray(p.tags)?p.tags:[]).filter(t=>TAGS.includes(t)),age:(p.age!=null&&isFinite(+p.age))?+p.age:null,sex:p.sex||null,fromReport:!(last&&last.demo)};
+  sch={};drawSchemeUI();setTop('sch');window.scrollTo({top:0,behavior:'smooth'});
 };
 if(/[?&]dev=1/.test(location.search))$('#setBtn').classList.remove('hide'); // you can open yoursite.com/?dev=1 to paste a personal test key
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('/sw.js').catch(()=>{});
